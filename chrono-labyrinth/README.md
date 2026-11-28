@@ -1,5 +1,7 @@
 # Chrono Labyrinth · Premise 04 (Temporality) × Premise 05 (Possibility)
 
+**Assignment 1** for NMED 3203 · Interactive Media Applications, by Arda Topallı.
+
 **One-Line Description:** A 2D bird’s-eye survival labyrinth where your movement leaves a fading trail and periodic 10-second Shift Pulses dynamically open and seal corridor Phase Gates, forcing every movement in time to reshape the space of possible routes.
 
 ---
