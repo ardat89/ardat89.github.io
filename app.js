@@ -6,12 +6,13 @@ const CONFIG = {
   travelScale: 1,
   volume: 0.24,
   rate: 1,
+  readLoop: { src: "./audio/floppy-read.mp3", volume: 0.20 },
   disks: {
     about: { title: "About", boot: "Reading profile…" },
     projects: { title: "Project library", boot: "Building project index…" },
     contact: { title: "Contact", boot: "Reading address book…" }
   },
-  cues: { insert: "./audio/insert.wav", spin: "./audio/spin.wav", eject: "./audio/eject.wav" }
+  cues: { insert: "./audio/insert.wav", eject: "./audio/eject.wav" }
 };
 
 const screen = document.querySelector("#screen");
@@ -24,6 +25,8 @@ const disks = [...document.querySelectorAll("button[data-section]")];
 const projects = [...document.querySelectorAll("[data-project]")];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const sounds = new Map();
+let readLoop;
+let readLoopId;
 let activeDisk = null;
 let draggedDisk = null;
 let animation = null;
@@ -94,9 +97,26 @@ function stopSounds() {
   for (const cue of sounds.values()) cue.stop();
 }
 
+function syncReadLoop() {
+  if (!activeDisk || sound.getAttribute("aria-pressed") !== "true") {
+    if (readLoopId !== undefined) {
+      readLoop.stop(readLoopId);
+      readLoopId = undefined;
+    }
+    return;
+  }
+
+  readLoop ??= new window.Howl({
+    src: [CONFIG.readLoop.src], loop: true, volume: CONFIG.readLoop.volume,
+    onloaderror: disableSound, onplayerror: disableSound
+  });
+  if (readLoopId === undefined) readLoopId = readLoop.play();
+}
+
 function disableSound() {
   sound.setAttribute("aria-pressed", "false");
   stopSounds();
+  syncReadLoop();
 }
 
 function playCue(name) {
@@ -172,12 +192,12 @@ function insert(button) {
   status.textContent = `Loading ${button.textContent}.`;
   const section = button.dataset.section;
   playCue("insert");
+  syncReadLoop();
   if (reducedMotion.matches || typeof button.animate !== "function") {
     finishLoading(section);
     return;
   }
   animation = animateDisk(button, () => {
-    playCue("spin");
     renderScreen(textElement("p", CONFIG.disks[section].boot));
     bootTimer = setTimeout(() => finishLoading(section), CONFIG.bootMs);
   });
@@ -208,6 +228,7 @@ eject.addEventListener("click", () => {
   renderScreen();
   activeDisk.focus();
   setDisk(null);
+  syncReadLoop();
   drive.dataset.state = "empty";
   status.textContent = "Disk ejected.";
   playCue("eject");
@@ -225,7 +246,7 @@ if (typeof window.Howl === "function") {
       disableSound();
     } else {
       sound.setAttribute("aria-pressed", "true");
-      playCue("insert");
+      syncReadLoop();
     }
   });
 }
