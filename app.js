@@ -6,7 +6,11 @@ const CONFIG = {
   travelScale: 1,
   volume: 0.24,
   rate: 1,
-  ambient: { src: "./audio/ambient-background-loop.flac", volume: 0.12 },
+  crt: {
+    initialHeight: 640,
+    defaultWidth: 1000,
+    widths: { "chrono-labyrinth": 1040, "music-sequencer": 1030, "gift-bench": 840, "music-recommender": 640 }
+  },
   readLoop: { src: "./audio/floppy-read.mp3", volume: 0.20 },
   disks: {
     about: { title: "About", boot: "Reading profile…" },
@@ -23,19 +27,17 @@ const slot = document.querySelector("#slot");
 const eject = document.querySelector("#eject");
 const diskHelp = document.querySelector("#disk-help");
 const sound = document.querySelector("#sound");
-const ambientButton = document.querySelector("#ambient");
 const disks = [...document.querySelectorAll("button[data-section]")];
 const projects = document.querySelector("#project-catalog").content.querySelectorAll("[data-project]");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const sounds = new Map();
-let ambient;
-let ambientId;
 let readLoop;
 let readLoopId;
 let activeDisk = null;
 let draggedDisk = null;
 let animation = null;
 let bootTimer;
+let playerSession;
 
 function textElement(tag, text) {
   const element = document.createElement(tag);
@@ -52,6 +54,8 @@ function makeButton(label, action) {
 }
 
 function renderScreen(...children) {
+  playerSession?.abort();
+  playerSession = undefined;
   screen.classList.remove("playing");
   screen.replaceChildren(...children);
   screen.scrollTop = 0;
@@ -92,10 +96,46 @@ function launchProject(card, title, fullSize) {
 
   const frame = document.createElement("iframe");
   frame.title = title;
-  frame.src = fullSize.href;
-  renderScreen(bar, frame);
+  const url = new URL(fullSize.href);
+  const slug = url.pathname.split("/").at(-2);
+  const width = CONFIG.crt.widths[slug] ?? CONFIG.crt.defaultWidth;
+  const viewport = document.createElement("div");
+  viewport.className = "crt-viewport";
+  renderScreen(bar, viewport);
   screen.classList.add("playing");
+
+  url.searchParams.set("crt", "1");
+  fitProjectFrame(viewport, frame, url, width);
   back.focus();
+}
+
+function fitProjectFrame(viewport, frame, url, width) {
+  const session = new AbortController();
+  playerSession = session;
+  let height = CONFIG.crt.initialHeight;
+  frame.width = width;
+
+  function resize() {
+    frame.height = height;
+    const scale = Math.min(viewport.clientWidth / width, viewport.clientHeight / height, 1);
+    frame.style.setProperty("--crt-scale", scale);
+  }
+
+  const observer = new ResizeObserver(resize);
+  observer.observe(viewport);
+  session.signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+
+  window.addEventListener("message", event => {
+    if (event.source !== frame.contentWindow || event.origin !== url.origin) return;
+    const data = event.data;
+    if (data?.type !== "crt-project-size" || !Number.isFinite(data.height) || data.height < 1) return;
+    height = Math.ceil(data.height);
+    resize();
+  }, { signal: session.signal });
+
+  frame.src = url.href;
+  viewport.append(frame);
+  resize();
 }
 
 function createSound(src, { loop = false, volume, rate = 1, html5 = true, onError }) {
@@ -153,41 +193,6 @@ function disableSound() {
   syncReadLoop();
 }
 
-function stopAmbient() {
-  ambientButton.setAttribute("aria-pressed", "false");
-  if (ambientId !== undefined) {
-    ambient.stop(ambientId);
-    ambientId = undefined;
-  }
-}
-
-function startAmbient() {
-  if (ambientId !== undefined) return;
-
-  ambient ??= createSound(CONFIG.ambient.src, {
-    loop: true, volume: CONFIG.ambient.volume, html5: false, onError: stopAmbient
-  });
-  ambientButton.setAttribute("aria-pressed", "true");
-  ambientId = ambient.play();
-}
-
-function toggleAmbient() {
-  if (ambientButton.getAttribute("aria-pressed") === "true") {
-    stopAmbient();
-  } else {
-    startAmbient();
-  }
-}
-
-// Autoplay policies can require a real gesture even when the sound preference is on.
-function enableDefaultAmbient(event) {
-  if (event.type === "keydown" && (event.repeat || event.target === ambientButton)) return;
-  if (event.type === "keydown" && !navigator.userActivation?.isActive) return;
-  document.removeEventListener("click", enableDefaultAmbient);
-  document.removeEventListener("keydown", enableDefaultAmbient);
-  document.removeEventListener("drop", enableDefaultAmbient);
-  if (ambientButton.getAttribute("aria-pressed") === "true") startAmbient();
-}
 
 function playCue(name) {
   if (sound.getAttribute("aria-pressed") !== "true") return;
@@ -322,11 +327,6 @@ reducedMotion.addEventListener("change", event => {
   }
 });
 if (typeof window.Howl === "function" || typeof Audio === "function") {
-  ambientButton.hidden = false;
-  ambientButton.addEventListener("click", toggleAmbient);
-  document.addEventListener("click", enableDefaultAmbient);
-  document.addEventListener("keydown", enableDefaultAmbient);
-  document.addEventListener("drop", enableDefaultAmbient);
   sound.hidden = false;
   sound.addEventListener("click", () => {
     if (sound.getAttribute("aria-pressed") === "true") {
