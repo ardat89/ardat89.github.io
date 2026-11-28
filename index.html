@@ -13,7 +13,12 @@
   <header class="shell site-header">
     <a class="brand" href="#top">▣ FLOPPY DESK</a>
     <nav aria-label="Main navigation">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a>
+      <a href="#home">Home</a>
+      <div class="sound-controls" role="group" aria-label="Sound controls">
+        <button class="terminal-button" id="sound" type="button" aria-pressed="true" hidden>Drive sound <span class="sound-state" aria-hidden="true"></span></button>
+        <button class="terminal-button" id="ambient" type="button" aria-pressed="true" hidden>Background sound <span class="sound-state" aria-hidden="true"></span></button>
+      </div>
+      <a href="#about">About</a><a href="#projects">Projects</a>
       <a href="#contact">Contact</a><a href="#credits">Credits</a>
     </nav>
   </header>
@@ -24,23 +29,25 @@
         <div class="computer">
           <div class="monitor">
             <div class="screen" id="screen" tabindex="-1" role="region" aria-label="CRT screen"></div>
-            <div class="bezel" aria-hidden="true">FLOPPY DESK <span>••••</span></div>
+            <div class="bezel" aria-hidden="true">
+              <span class="monitor-badge">FLOPPY DESK</span>
+              <span class="monitor-controls"><span class="vent"></span><span class="power-light"></span></span>
+            </div>
           </div>
           <div id="drive" class="drive" data-state="empty">
-            <span id="slot" aria-hidden="true"></span><span class="led" aria-hidden="true"></span>
-            <button id="eject" type="button" disabled>Eject</button>
+            <div class="drive-bay">
+              <span id="slot" aria-hidden="true"></span><span class="led" aria-hidden="true"></span>
+              <button id="eject" type="button" disabled>Eject</button>
+            </div>
+            <span class="drive-vent vent" aria-hidden="true"></span>
           </div>
         </div>
         <aside class="tray" aria-label="Disk tray">
-          <p>Choose a disk to load it.</p>
+          <p id="disk-help">Choose a disk to load it.</p>
           <div class="disks">
-            <button type="button" class="disk" data-section="about" aria-pressed="false" disabled>About.flp</button>
-            <button type="button" class="disk" data-section="projects" aria-pressed="false" disabled>Projects.flp</button>
-            <button type="button" class="disk" data-section="contact" aria-pressed="false" disabled>Contact.flp</button>
-          </div>
-          <div class="sound-controls" role="group" aria-label="Sound controls">
-            <button class="terminal-button" id="sound" type="button" aria-pressed="false" hidden>Drive sound</button>
-            <button class="terminal-button" id="ambient" type="button" aria-pressed="false" hidden>Background sound</button>
+            <button type="button" class="disk" data-section="about" aria-pressed="false" disabled><span class="disk-label">About.flp</span></button>
+            <button type="button" class="disk" data-section="projects" aria-pressed="false" disabled><span class="disk-label">Projects.flp</span></button>
+            <button type="button" class="disk" data-section="contact" aria-pressed="false" disabled><span class="disk-label">Contact.flp</span></button>
           </div>
         </aside>
       </div>

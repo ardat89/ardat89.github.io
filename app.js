@@ -21,6 +21,7 @@ const status = document.querySelector("#status");
 const drive = document.querySelector("#drive");
 const slot = document.querySelector("#slot");
 const eject = document.querySelector("#eject");
+const diskHelp = document.querySelector("#disk-help");
 const sound = document.querySelector("#sound");
 const ambientButton = document.querySelector("#ambient");
 const disks = [...document.querySelectorAll("button[data-section]")];
@@ -160,17 +161,32 @@ function stopAmbient() {
   }
 }
 
-function toggleAmbient() {
-  if (ambientButton.getAttribute("aria-pressed") === "true") {
-    stopAmbient();
-    return;
-  }
+function startAmbient() {
+  if (ambientId !== undefined) return;
 
   ambient ??= createSound(CONFIG.ambient.src, {
     loop: true, volume: CONFIG.ambient.volume, html5: false, onError: stopAmbient
   });
   ambientButton.setAttribute("aria-pressed", "true");
   ambientId = ambient.play();
+}
+
+function toggleAmbient() {
+  if (ambientButton.getAttribute("aria-pressed") === "true") {
+    stopAmbient();
+  } else {
+    startAmbient();
+  }
+}
+
+// Autoplay policies can require a real gesture even when the sound preference is on.
+function enableDefaultAmbient(event) {
+  if (event.type === "keydown" && (event.repeat || event.target === ambientButton)) return;
+  if (event.type === "keydown" && !navigator.userActivation?.isActive) return;
+  document.removeEventListener("click", enableDefaultAmbient);
+  document.removeEventListener("keydown", enableDefaultAmbient);
+  document.removeEventListener("drop", enableDefaultAmbient);
+  if (ambientButton.getAttribute("aria-pressed") === "true") startAmbient();
 }
 
 function playCue(name) {
@@ -186,8 +202,15 @@ function playCue(name) {
 
 function setDisk(button) {
   activeDisk = button;
-  for (const disk of disks) disk.setAttribute("aria-pressed", String(disk === button));
+  for (const disk of disks) {
+    disk.setAttribute("aria-pressed", String(disk === button));
+    disk.disabled = Boolean(button);
+    disk.draggable = !button;
+  }
   eject.disabled = !button;
+  diskHelp.textContent = button
+    ? `${button.textContent} is in the drive. Eject it to change disks.`
+    : "Choose a disk to load it.";
 }
 
 function cancelLoading() {
@@ -212,7 +235,8 @@ function finishLoading(section) {
 function animateDisk(button, onFinish) {
   const from = button.getBoundingClientRect();
   const to = slot.getBoundingClientRect();
-  const copy = textElement("div", button.textContent);
+  const copy = document.createElement("div");
+  copy.append(button.querySelector(".disk-label").cloneNode(true));
   copy.className = "disk flight";
   copy.dataset.section = button.dataset.section;
   copy.setAttribute("aria-hidden", "true");
@@ -237,9 +261,9 @@ function animateDisk(button, onFinish) {
 }
 
 function insert(button) {
-  if (button === activeDisk) return;
-  cancelLoading();
+  if (activeDisk) return;
   setDisk(button);
+  eject.focus({ preventScroll: true });
   renderScreen();
   drive.dataset.state = "loading";
   status.textContent = `Loading ${button.textContent}.`;
@@ -261,6 +285,10 @@ for (const button of disks) {
   button.draggable = true;
   button.addEventListener("click", () => insert(button));
   button.addEventListener("dragstart", event => {
+    if (activeDisk) {
+      event.preventDefault();
+      return;
+    }
     draggedDisk = button;
     event.dataTransfer.setData("text/plain", button.dataset.section);
     event.dataTransfer.effectAllowed = "move";
@@ -268,10 +296,10 @@ for (const button of disks) {
   button.addEventListener("dragend", () => { draggedDisk = null; });
 }
 drive.addEventListener("dragover", event => {
-  if (draggedDisk) event.preventDefault();
+  if (!activeDisk && draggedDisk) event.preventDefault();
 });
 drive.addEventListener("drop", event => {
-  if (!draggedDisk) return;
+  if (activeDisk || !draggedDisk) return;
   event.preventDefault();
   insert(draggedDisk);
   draggedDisk = null;
@@ -279,8 +307,9 @@ drive.addEventListener("drop", event => {
 eject.addEventListener("click", () => {
   cancelLoading();
   renderScreen();
-  activeDisk.focus();
+  const returnedDisk = activeDisk;
   setDisk(null);
+  returnedDisk.focus({ preventScroll: true });
   syncReadLoop();
   drive.dataset.state = "empty";
   status.textContent = "Disk ejected.";
@@ -295,6 +324,9 @@ reducedMotion.addEventListener("change", event => {
 if (typeof window.Howl === "function" || typeof Audio === "function") {
   ambientButton.hidden = false;
   ambientButton.addEventListener("click", toggleAmbient);
+  document.addEventListener("click", enableDefaultAmbient);
+  document.addEventListener("keydown", enableDefaultAmbient);
+  document.addEventListener("drop", enableDefaultAmbient);
   sound.hidden = false;
   sound.addEventListener("click", () => {
     if (sound.getAttribute("aria-pressed") === "true") {
