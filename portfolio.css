@@ -52,8 +52,8 @@ h1 { margin: 0 0 1.5rem; font-size: clamp(2.5rem, 8vw, 5.5rem); line-height: .98
 #eject, .terminal-button { min-height: 44px; padding: .35rem .65rem; border: 1px solid currentColor; border-radius: .3rem; }
 #eject { background: #f5e8c9; color: #292017; }
 .terminal-button { background: #20342a; color: var(--phosphor); }
-#sound { margin-top: .8rem; }
-#sound[aria-pressed="true"] { color: #0e1b16; background: var(--phosphor); }
+.sound-controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+.sound-controls .terminal-button[aria-pressed="true"] { color: #0e1b16; background: var(--phosphor); }
 .tray p { margin: 0 0 .65rem; }
 .disks { display: grid; gap: .6rem; }
 .disk {

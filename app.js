@@ -6,13 +6,14 @@ const CONFIG = {
   travelScale: 1,
   volume: 0.24,
   rate: 1,
+  ambient: { src: "./audio/ambient-background.m4a", volume: 0.12 },
   readLoop: { src: "./audio/floppy-read.mp3", volume: 0.20 },
   disks: {
     about: { title: "About", boot: "Reading profile…" },
     projects: { title: "Project library", boot: "Building project index…" },
     contact: { title: "Contact", boot: "Reading address book…" }
   },
-  cues: { insert: "./audio/insert.wav", eject: "./audio/eject.wav" }
+  cues: { insert: "./audio/disk-insert.m4a", eject: "./audio/disk-eject.m4a" }
 };
 
 const screen = document.querySelector("#screen");
@@ -21,10 +22,13 @@ const drive = document.querySelector("#drive");
 const slot = document.querySelector("#slot");
 const eject = document.querySelector("#eject");
 const sound = document.querySelector("#sound");
+const ambientButton = document.querySelector("#ambient");
 const disks = [...document.querySelectorAll("button[data-section]")];
 const projects = [...document.querySelectorAll("[data-project]")];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const sounds = new Map();
+let ambient;
+let ambientId;
 let readLoop;
 let readLoopId;
 let activeDisk = null;
@@ -117,6 +121,28 @@ function disableSound() {
   sound.setAttribute("aria-pressed", "false");
   stopSounds();
   syncReadLoop();
+}
+
+function stopAmbient() {
+  ambientButton.setAttribute("aria-pressed", "false");
+  if (ambientId !== undefined) {
+    ambient.stop(ambientId);
+    ambientId = undefined;
+  }
+}
+
+function toggleAmbient() {
+  if (ambientButton.getAttribute("aria-pressed") === "true") {
+    stopAmbient();
+    return;
+  }
+
+  ambient ??= new window.Howl({
+    src: [CONFIG.ambient.src], loop: true, volume: CONFIG.ambient.volume,
+    onloaderror: stopAmbient, onplayerror: stopAmbient
+  });
+  ambientButton.setAttribute("aria-pressed", "true");
+  ambientId = ambient.play();
 }
 
 function playCue(name) {
@@ -240,6 +266,8 @@ reducedMotion.addEventListener("change", event => {
   }
 });
 if (typeof window.Howl === "function") {
+  ambientButton.hidden = false;
+  ambientButton.addEventListener("click", toggleAmbient);
   sound.hidden = false;
   sound.addEventListener("click", () => {
     if (sound.getAttribute("aria-pressed") === "true") {

@@ -38,7 +38,10 @@
             <button type="button" class="disk" data-section="projects" aria-pressed="false" disabled>Projects.flp</button>
             <button type="button" class="disk" data-section="contact" aria-pressed="false" disabled>Contact.flp</button>
           </div>
-          <button class="terminal-button" id="sound" type="button" aria-pressed="false" hidden>Drive sound</button>
+          <div class="sound-controls" role="group" aria-label="Sound controls">
+            <button class="terminal-button" id="sound" type="button" aria-pressed="false" hidden>Drive sound</button>
+            <button class="terminal-button" id="ambient" type="button" aria-pressed="false" hidden>Background sound</button>
+          </div>
         </aside>
       </div>
       <p class="sr-only" id="status" role="status"></p>
