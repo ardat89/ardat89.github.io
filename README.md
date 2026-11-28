@@ -41,7 +41,7 @@ The home page (`index.html`) contains the interactive desk. Projects, About, Con
 - Course framework and lab experiments by Mert Seven, PhD. [Interactive Media Applications Lab](https://mertseven.com/ima/lab/index.html) · [Interaction Atlas](https://mertseven.com/ima/map.html) · [Course Bibliography](https://mertseven.com/ima/lab/bibliography.html)
 - Drive audio uses the supplied recordings *Disk Insert*, *Disk Eject*, and *Reading Floppy Disc 1 SOUND Effect*. Playback uses [Howler.js](https://howlerjs.com/).
 - Typography uses Space Grotesk and Caveat via Google Fonts.
-- I used Google's Gemini to help me utilize my final idea and how tell me how I could make it all work, then I used ChatGPT to compile everything I've prepared into working code and a working website. ChatGPT also helped me organize everything within Github.
+- I used Google's Gemini to help me utilize my final idea and how tell me how I could make it all work, then I used ChatGPT to compile everything I've prepared into working code and a working website. ChatGPT also helped me organize everything within Github. I asked ChatGPT to undo its CRT resizing change after I saw that it cut off part of the maze.
 
 ## Contact
 
