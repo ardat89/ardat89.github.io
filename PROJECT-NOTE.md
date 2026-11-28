@@ -16,7 +16,7 @@ From the Interaction Atlas’s Sound & Music cluster, I chose Howler.js to play 
 
 ## 4. What Testing Taught Me
 
-In my own testing, an early attempt to fit each app inside the CRT cut off part of the view. I restored scrolling inside the monitor so the whole app stayed reachable. I also kept the full-size link for visitors who want more room to play.
+I asked a friend to try the desk. When they clicked a second disk with one already in the drive, they expected the first to stay in place until they ejected it themselves. I made ejection a required step. The tray now names the loaded disk and explains how to switch, so visitors can tell what to do next.
 
 ## References
 
