@@ -99,14 +99,10 @@ h1 {
   color: var(--phosphor);
   font: .95rem/1.5 var(--mono);
 }
-.screen.playing { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.screen.playing { display: flex; flex-direction: column; padding: 0; }
 .screen h2 { margin: 0 0 .7rem; font-size: 1.15rem; }
 .screen p { margin: 0 0 .7rem; }
-.crt-viewport { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-.crt-viewport iframe {
-  position: absolute; left: 50%; top: 50%; border: 0; background: #fff;
-  transform: translate(-50%, -50%) scale(var(--crt-scale, 1));
-}
+.screen iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
 .bezel { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .65rem .35rem .35rem; }
 .monitor-badge { background: #32312a; color: #e4dfcf; border-radius: .15rem; padding: .25rem .4rem; font: 700 .64rem var(--mono); }
 .monitor-controls { display: flex; align-items: center; gap: .65rem; }

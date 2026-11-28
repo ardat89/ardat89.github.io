@@ -6,11 +6,6 @@ const CONFIG = {
   travelScale: 1,
   volume: 0.24,
   rate: 1,
-  crt: {
-    initialHeight: 640,
-    defaultWidth: 1000,
-    widths: { "chrono-labyrinth": 1040, "music-sequencer": 1030, "gift-bench": 840, "music-recommender": 640 }
-  },
   readLoop: { src: "./audio/floppy-read.mp3", volume: 0.20 },
   disks: {
     about: { title: "About", boot: "Reading profile…" },
@@ -37,7 +32,6 @@ let activeDisk = null;
 let draggedDisk = null;
 let animation = null;
 let bootTimer;
-let playerSession;
 
 function textElement(tag, text) {
   const element = document.createElement(tag);
@@ -54,8 +48,6 @@ function makeButton(label, action) {
 }
 
 function renderScreen(...children) {
-  playerSession?.abort();
-  playerSession = undefined;
   screen.classList.remove("playing");
   screen.replaceChildren(...children);
   screen.scrollTop = 0;
@@ -96,46 +88,10 @@ function launchProject(card, title, fullSize) {
 
   const frame = document.createElement("iframe");
   frame.title = title;
-  const url = new URL(fullSize.href);
-  const slug = url.pathname.split("/").at(-2);
-  const width = CONFIG.crt.widths[slug] ?? CONFIG.crt.defaultWidth;
-  const viewport = document.createElement("div");
-  viewport.className = "crt-viewport";
-  renderScreen(bar, viewport);
+  frame.src = fullSize.href;
+  renderScreen(bar, frame);
   screen.classList.add("playing");
-
-  url.searchParams.set("crt", "1");
-  fitProjectFrame(viewport, frame, url, width);
   back.focus();
-}
-
-function fitProjectFrame(viewport, frame, url, width) {
-  const session = new AbortController();
-  playerSession = session;
-  let height = CONFIG.crt.initialHeight;
-  frame.width = width;
-
-  function resize() {
-    frame.height = height;
-    const scale = Math.min(viewport.clientWidth / width, viewport.clientHeight / height, 1);
-    frame.style.setProperty("--crt-scale", scale);
-  }
-
-  const observer = new ResizeObserver(resize);
-  observer.observe(viewport);
-  session.signal.addEventListener("abort", () => observer.disconnect(), { once: true });
-
-  window.addEventListener("message", event => {
-    if (event.source !== frame.contentWindow || event.origin !== url.origin) return;
-    const data = event.data;
-    if (data?.type !== "crt-project-size" || !Number.isFinite(data.height) || data.height < 1) return;
-    height = Math.ceil(data.height);
-    resize();
-  }, { signal: session.signal });
-
-  frame.src = url.href;
-  viewport.append(frame);
-  resize();
 }
 
 function createSound(src, { loop = false, volume, rate = 1, html5 = true, onError }) {
