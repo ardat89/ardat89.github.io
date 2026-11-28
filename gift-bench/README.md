@@ -1,23 +1,23 @@
 # Gift Bench
 
-### Course Context
+## Course Context
 
 - **Course:** NMED 3203 / Interactive Media Applications
-- **Activity:** Lab Experiment — Premise 02: Reciprocity
+- **Activity:** Lab Experiment · Premise 02: Reciprocity
 
-### Overview
+## Overview
 
-Exchange gifts and observe how earlier gestures shape later character responses.
+Exchange gifts and see how your earlier gestures shape the recipient’s responses. Compare a rule that remembers several exchanges with one that responds to your most recent move.
 
-### How to Use
+## How to Use
 
-1. Open the project in your browser.
-2. Select an item from your bench inventory to offer as a gift.
-3. Observe how the recipient's posture and subsequent replies adapt based on the history of exchanges.
-4. Experiment with different gift sequences to explore how reciprocity guides the interaction loop.
+1. Open Gift Bench in your browser.
+2. Offer a **Stone**, **Flower**, or **Paper**, or choose **Empty Hand**.
+3. Watch what the recipient returns and how their posture changes over a series of exchanges.
+4. Select **Switch Rule** to compare **Lagged Memory** and **Immediate Reflex**. Try the same sequence under both rules and see what changes.
 
-### Credits
+## Credits
 
-- Developed by Arda Topallı
-- Built upon the Reciprocity experiment starter code from the Interactive Media Applications Lab (Mert Seven, PhD)
-- Fonts and icons: System fonts / SVG assets
+- Developed by Arda Topallı.
+- Based on the Reciprocity experiment starter code from the Interactive Media Applications Lab (Mert Seven, PhD).
+- Uses system fonts and SVG icons.
