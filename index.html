@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Floppy Desk · Digital Archive</title>
+  <title>Floppy Desk · Arda's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="./portfolio.css">
   <script defer src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
   <script defer src="./app.js"></script>
@@ -13,18 +16,18 @@
   <header class="shell site-header">
     <a class="brand" href="#top">▣ FLOPPY DESK</a>
     <nav aria-label="Main navigation">
-      <a href="#home">Home</a>
       <div class="sound-controls" role="group" aria-label="Sound controls">
         <button class="terminal-button" id="sound" type="button" aria-pressed="true" hidden>Drive sound <span class="sound-state" aria-hidden="true"></span></button>
         <button class="terminal-button" id="ambient" type="button" aria-pressed="true" hidden>Background sound <span class="sound-state" aria-hidden="true"></span></button>
       </div>
+      <a href="#home">Home</a>
       <a href="#about">About</a><a href="#projects">Projects</a>
       <a href="#contact">Contact</a><a href="#credits">Credits</a>
     </nav>
   </header>
   <main class="shell" id="main">
     <section class="hero" id="home" aria-labelledby="title">
-      <h1 id="title">Digital Archive</h1>
+      <h1 id="title">Arda's Archive</h1>
       <div class="desk">
         <div class="computer">
           <div class="monitor">
@@ -43,11 +46,11 @@
           </div>
         </div>
         <aside class="tray" aria-label="Disk tray">
-          <p id="disk-help">Choose a disk to load it.</p>
+          <p id="disk-help">Click or Drag a disk to load it.</p>
           <div class="disks">
-            <button type="button" class="disk" data-section="about" aria-pressed="false" disabled><span class="disk-label">About.flp</span></button>
-            <button type="button" class="disk" data-section="projects" aria-pressed="false" disabled><span class="disk-label">Projects.flp</span></button>
-            <button type="button" class="disk" data-section="contact" aria-pressed="false" disabled><span class="disk-label">Contact.flp</span></button>
+            <button type="button" class="disk" data-section="about" aria-pressed="false" disabled><span class="disk-label">about me</span></button>
+            <button type="button" class="disk" data-section="projects" aria-pressed="false" disabled><span class="disk-label">my projects</span></button>
+            <button type="button" class="disk" data-section="contact" aria-pressed="false" disabled><span class="disk-label">contact info</span></button>
           </div>
         </aside>
       </div>
@@ -96,7 +99,7 @@
     </section>
   </main>
   <footer id="credits" class="shell site-footer">
-    <small>© 2026 ardat89 · Drive audio uses <a href="https://howlerjs.com/">Howler.js</a></small>
+    <small>© 2026 ardat89 · <a href="https://howlerjs.com/">Howler.js</a> · <a href="https://fonts.google.com/">Space Grotesk and Caveat</a></small>
     <a href="#top">Back to top</a>
   </footer>
 </body>

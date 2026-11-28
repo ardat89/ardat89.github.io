@@ -210,7 +210,7 @@ function setDisk(button) {
   eject.disabled = !button;
   diskHelp.textContent = button
     ? `${button.textContent} is in the drive. Eject it to change disks.`
-    : "Choose a disk to load it.";
+    : "Click or Drag a disk to load it.";
 }
 
 function cancelLoading() {
