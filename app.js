@@ -6,14 +6,14 @@ const CONFIG = {
   travelScale: 1,
   volume: 0.24,
   rate: 1,
-  ambient: { src: "./audio/ambient-background.m4a", volume: 0.12 },
+  ambient: { src: "./audio/ambient-background.mp3", volume: 0.12 },
   readLoop: { src: "./audio/floppy-read.mp3", volume: 0.20 },
   disks: {
     about: { title: "About", boot: "Reading profile…" },
     projects: { title: "Project library", boot: "Building project index…" },
     contact: { title: "Contact", boot: "Reading address book…" }
   },
-  cues: { insert: "./audio/disk-insert.m4a", eject: "./audio/disk-eject.m4a" }
+  cues: { insert: "./audio/disk-insert.mp3", eject: "./audio/disk-eject.mp3" }
 };
 
 const screen = document.querySelector("#screen");
@@ -97,6 +97,36 @@ function launchProject(card, title, fullSize) {
   back.focus();
 }
 
+function createSound(src, { loop = false, volume, rate = 1, onError }) {
+  if (location.protocol !== "file:" && typeof window.Howl === "function") {
+    return new window.Howl({
+      src: [src], loop, volume, rate, html5: true,
+      onloaderror: onError, onplayerror: onError
+    });
+  }
+
+  const player = new Audio(src);
+  player.loop = loop;
+  player.volume = volume;
+  player.playbackRate = rate;
+  let request = 0;
+
+  return {
+    play() {
+      const current = ++request;
+      player.play().catch(() => {
+        if (current === request) onError();
+      });
+      return current;
+    },
+    stop() {
+      request++;
+      player.pause();
+      player.currentTime = 0;
+    }
+  };
+}
+
 function stopSounds() {
   for (const cue of sounds.values()) cue.stop();
 }
@@ -110,9 +140,8 @@ function syncReadLoop() {
     return;
   }
 
-  readLoop ??= new window.Howl({
-    src: [CONFIG.readLoop.src], loop: true, volume: CONFIG.readLoop.volume,
-    onloaderror: disableSound, onplayerror: disableSound
+  readLoop ??= createSound(CONFIG.readLoop.src, {
+    loop: true, volume: CONFIG.readLoop.volume, onError: disableSound
   });
   if (readLoopId === undefined) readLoopId = readLoop.play();
 }
@@ -137,9 +166,8 @@ function toggleAmbient() {
     return;
   }
 
-  ambient ??= new window.Howl({
-    src: [CONFIG.ambient.src], loop: true, volume: CONFIG.ambient.volume,
-    onloaderror: stopAmbient, onplayerror: stopAmbient
+  ambient ??= createSound(CONFIG.ambient.src, {
+    loop: true, volume: CONFIG.ambient.volume, onError: stopAmbient
   });
   ambientButton.setAttribute("aria-pressed", "true");
   ambientId = ambient.play();
@@ -149,9 +177,8 @@ function playCue(name) {
   if (sound.getAttribute("aria-pressed") !== "true") return;
   stopSounds();
   if (!sounds.has(name)) {
-    sounds.set(name, new window.Howl({
-      src: [CONFIG.cues[name]], volume: CONFIG.volume, rate: CONFIG.rate,
-      onloaderror: disableSound, onplayerror: disableSound
+    sounds.set(name, createSound(CONFIG.cues[name], {
+      volume: CONFIG.volume, rate: CONFIG.rate, onError: disableSound
     }));
   }
   sounds.get(name).play();
@@ -265,7 +292,7 @@ reducedMotion.addEventListener("change", event => {
     finishLoading(activeDisk.dataset.section);
   }
 });
-if (typeof window.Howl === "function") {
+if (typeof window.Howl === "function" || typeof Audio === "function") {
   ambientButton.hidden = false;
   ambientButton.addEventListener("click", toggleAmbient);
   sound.hidden = false;
