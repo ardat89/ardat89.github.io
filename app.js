@@ -25,7 +25,7 @@ const diskHelp = document.querySelector("#disk-help");
 const sound = document.querySelector("#sound");
 const ambientButton = document.querySelector("#ambient");
 const disks = [...document.querySelectorAll("button[data-section]")];
-const projects = [...document.querySelectorAll("[data-project]")];
+const projects = document.querySelector("#project-catalog").content.querySelectorAll("[data-project]");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const sounds = new Map();
 let ambient;
@@ -226,7 +226,7 @@ function finishLoading(section) {
     showLibrary();
   } else {
     const link = textElement("a", `Open ${title}`);
-    link.href = `#${section}`;
+    link.href = `./${section}.html`;
     renderScreen(textElement("h2", title), link);
   }
   status.textContent = `${title} loaded on the CRT.`;
