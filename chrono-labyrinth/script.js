@@ -164,7 +164,7 @@ const DESIGN = {
 // CODE sekmesindeki "RESET CODE TO DEFAULTS" butonu için fabrika varsayılanları
 const DEFAULT_DESIGN = {
   MAZE_PRESET: 'CLASSIC',
-  GATE_COUNT: 8,
+  GATE_COUNT: 32,
   GAME_MODE: 'SPAWN',
   ESCALATION_INTERVAL_SEC: 10,
   INITIAL_ENEMIES: 2,

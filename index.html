@@ -1,73 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music Recommender</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floppy Desk · Arda's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="./portfolio.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+  <script defer src="./app.js"></script>
 </head>
-<body>
-
-    <div class="app-container">
-
-        <!-- Initial Start Screen -->
-        <div id="start-screen" class="screen visible">
-            <h1>Music Mood Recommender</h1>
-            <p>Find the perfect music for your current activity and mood.</p>
-            <button data-action="start">Start</button>
-        </div>
-
-        <!-- Step 1: Ask for Activity -->
-        <div id="activity-screen" class="screen">
-            <h2>What is your current activity?</h2>
-            <div class="options">
-                <button data-action="select-activity" data-value="studying">Studying</button>
-                <button data-action="select-activity" data-value="workout">Workout</button>
-                <button data-action="select-activity" data-value="relaxing">Free time/Relaxing</button>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell site-header">
+    <a class="brand" href="./index.html">▣ FLOPPY DESK</a>
+    <nav aria-label="Main navigation">
+      <div class="sound-controls" role="group" aria-label="Sound controls">
+        <button class="terminal-button" id="sound" type="button" aria-pressed="true" hidden>Drive sound <span class="sound-state" aria-hidden="true"></span></button>
+      </div>
+      <a href="./index.html" aria-current="page">Home</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./credits.html">Credits</a>
+    </nav>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" id="home" aria-labelledby="title">
+      <h1 id="title">Arda's Archive</h1>
+      <div class="desk">
+        <div class="computer">
+          <div class="monitor">
+            <div class="screen" id="screen" tabindex="-1" role="region" aria-label="CRT screen"></div>
+            <div class="bezel" aria-hidden="true">
+              <span class="monitor-badge">FLOPPY DESK</span>
+              <span class="monitor-controls"><span class="vent"></span><span class="power-light"></span></span>
             </div>
-        </div>
-        
-        <!-- Step 2 (for Workout): Ask if genre is in mind -->
-        <div id="genre-in-mind-screen" class="screen">
-            <h2>Do you have a certain genre in mind?</h2>
-            <div class="options">
-                <button data-action="genre-in-mind" data-value="yes">Yes</button>
-                <button data-action="genre-in-mind" data-value="no">No</button>
+          </div>
+          <div id="drive" class="drive" data-state="empty">
+            <div class="drive-bay">
+              <span id="slot" aria-hidden="true"></span><span class="led" aria-hidden="true"></span>
+              <button id="eject" type="button" disabled>Eject</button>
             </div>
+            <span class="drive-vent vent" aria-hidden="true"></span>
+          </div>
         </div>
-
-        <!-- Step 3: Ask for Mood -->
-        <div id="mood-screen" class="screen">
-            <h2 id="mood-question">How are you feeling?</h2>
-            <p id="mood-subtitle" class="subtitle"></p>
-            <div class="options-grid" id="mood-options">
-                <!-- Mood buttons will be dynamically inserted here by JS -->
-            </div>
-        </div>
-
-        <!-- Step 4: Show Recommendations -->
-        <div id="recommendation-screen" class="screen">
-            <h2 id="reco-title"></h2>
-            <div id="reco-results" class="results-list">
-                <!-- Recommendation items will be dynamically inserted here -->
-            </div>
-            <div id="reco-follow-up" class="follow-up">
-                <!-- Follow-up questions like "Need artists?" will be here -->
-            </div>
-        </div>
-
-        <!-- Step 5: Final Screen / End State -->
-        <div id="final-screen" class="screen">
-            <h2 id="final-title"></h2>
-            <p id="final-message"></p>
-            <button data-action="restart">Start Over</button>
-        </div>
-
-    </div>
-
-    <script src="script.js"></script>
+        <aside class="tray" aria-label="Disk tray">
+          <p id="disk-help">Click or Drag a disk to load it.</p>
+          <div class="disks">
+            <button type="button" class="disk" data-section="about" aria-pressed="false" disabled><span class="disk-label">about me</span></button>
+            <button type="button" class="disk" data-section="projects" aria-pressed="false" disabled><span class="disk-label">my projects</span></button>
+            <button type="button" class="disk" data-section="contact" aria-pressed="false" disabled><span class="disk-label">contact info</span></button>
+          </div>
+        </aside>
+      </div>
+      <p class="sr-only" id="status" role="status"></p>
+    </section>
+    <template id="project-catalog">
+      <!-- Keep these CRT cards in sync with the standalone Projects page. -->
+      <div class="gallery">
+        <article class="project" data-project>
+          <img width="480" height="240" src="./project-previews/chrono-labyrinth.png" alt="">
+          <div class="project-copy">
+            <h3>Chrono Labyrinth</h3>
+            <p>Explore a maze where time shapes how you move.</p>
+            <a href="./chrono-labyrinth/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
+          </div>
+        </article>
+        <article class="project" data-project>
+          <img width="480" height="240" src="./project-previews/gift-bench.png" alt="">
+          <div class="project-copy">
+            <h3>Gift Bench</h3>
+            <p>Exchange gifts and see how earlier gestures shape later responses.</p>
+            <a href="./gift-bench/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
+          </div>
+        </article>
+        <article class="project" data-project>
+          <img width="480" height="240" src="./project-previews/music-recommender.png" alt="">
+          <div class="project-copy">
+            <h3>Music Recommender</h3>
+            <p>Get music suggestions based on your activity and mood.</p>
+            <a href="./music-recommender/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
+          </div>
+        </article>
+        <article class="project" data-project>
+          <img width="480" height="240" src="./project-previews/music-sequencer.png" alt="">
+          <div class="project-copy">
+            <h3>Music Sequencer</h3>
+            <p>Build a melody on a 16-step grid and compare playhead feedback modes.</p>
+            <a href="./music-sequencer/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
+          </div>
+        </article>
+      </div>
+    </template>
+  </main>
+  <footer class="shell site-footer">
+    <small>© 2026 ardat89</small>
+  </footer>
 </body>
 </html>
