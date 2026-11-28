@@ -2,7 +2,7 @@
 
 const CONFIG = {
   insertionMs: 390,
-  bootMs: 450,
+  bootMs: 1110 /* 390 ms insertion + 1110 ms boot = 1.5 seconds */,
   travelScale: 1,
   volume: 0.24,
   rate: 1,
@@ -186,9 +186,8 @@ function finishLoading(section) {
   if (section === "projects") {
     showLibrary();
   } else {
-    const link = textElement("a", `Open ${title}`);
-    link.href = `./${section}.html`;
-    renderScreen(textElement("h2", title), link);
+    const template = document.getElementById(`${section}-content`);
+    renderScreen(textElement("h2", title), template.content.cloneNode(true));
   }
   status.textContent = `${title} loaded on the CRT.`;
 }
