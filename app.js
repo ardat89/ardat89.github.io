@@ -1,0 +1,231 @@
+"use strict";
+
+const CONFIG = {
+  insertionMs: 390,
+  bootMs: 450,
+  travelScale: 1,
+  volume: 0.24,
+  rate: 1,
+  disks: {
+    about: { title: "About", boot: "Reading profile…" },
+    projects: { title: "Project library", boot: "Building project index…" },
+    contact: { title: "Contact", boot: "Reading address book…" }
+  },
+  cues: { insert: "./audio/insert.wav", spin: "./audio/spin.wav", eject: "./audio/eject.wav" }
+};
+
+const screen = document.querySelector("#screen");
+const status = document.querySelector("#status");
+const drive = document.querySelector("#drive");
+const slot = document.querySelector("#slot");
+const eject = document.querySelector("#eject");
+const sound = document.querySelector("#sound");
+const disks = [...document.querySelectorAll("button[data-section]")];
+const projects = [...document.querySelectorAll("[data-project]")];
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const sounds = new Map();
+let activeDisk = null;
+let draggedDisk = null;
+let animation = null;
+let bootTimer;
+
+function textElement(tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  return element;
+}
+
+function makeButton(label, action) {
+  const button = textElement("button", label);
+  button.type = "button";
+  button.className = "terminal-button";
+  button.addEventListener("click", action);
+  return button;
+}
+
+function renderScreen(...children) {
+  screen.classList.remove("playing");
+  screen.replaceChildren(...children);
+  screen.scrollTop = 0;
+}
+
+function showLibrary(previousCard) {
+  const list = document.createElement("div");
+  list.className = "library";
+  let focusTarget = screen;
+
+  for (const card of projects) {
+    const title = card.querySelector("h3").textContent;
+    const item = document.createElement("article");
+    item.className = "library-item";
+    const copy = card.querySelector(".project-copy").cloneNode(true);
+    copy.className = "";
+    const fullSize = copy.querySelector("a");
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    const play = makeButton("Play on CRT", () => launchProject(card, title, fullSize));
+    play.setAttribute("aria-label", `Play ${title} on CRT`);
+    actions.append(play, fullSize);
+    copy.append(actions);
+    item.append(card.querySelector("img").cloneNode(true), copy);
+    list.append(item);
+    if (card === previousCard) focusTarget = play;
+  }
+
+  renderScreen(textElement("h2", "Project library"), list);
+  if (previousCard) focusTarget.focus();
+}
+
+function launchProject(card, title, fullSize) {
+  const bar = document.createElement("div");
+  bar.className = "player-bar actions";
+  const back = makeButton("Back to library", () => showLibrary(card));
+  bar.append(back, fullSize.cloneNode(true));
+
+  const frame = document.createElement("iframe");
+  frame.title = title;
+  frame.src = fullSize.href;
+  renderScreen(bar, frame);
+  screen.classList.add("playing");
+  back.focus();
+}
+
+function stopSounds() {
+  for (const cue of sounds.values()) cue.stop();
+}
+
+function disableSound() {
+  sound.setAttribute("aria-pressed", "false");
+  stopSounds();
+}
+
+function playCue(name) {
+  if (sound.getAttribute("aria-pressed") !== "true") return;
+  stopSounds();
+  if (!sounds.has(name)) {
+    sounds.set(name, new window.Howl({
+      src: [CONFIG.cues[name]], volume: CONFIG.volume, rate: CONFIG.rate,
+      onloaderror: disableSound, onplayerror: disableSound
+    }));
+  }
+  sounds.get(name).play();
+}
+
+function setDisk(button) {
+  activeDisk = button;
+  for (const disk of disks) disk.setAttribute("aria-pressed", String(disk === button));
+  eject.disabled = !button;
+}
+
+function cancelLoading() {
+  clearTimeout(bootTimer);
+  animation?.cancel();
+  animation = null;
+}
+
+function finishLoading(section) {
+  const { title } = CONFIG.disks[section];
+  drive.dataset.state = "ready";
+  if (section === "projects") {
+    showLibrary();
+  } else {
+    const link = textElement("a", `Open ${title}`);
+    link.href = `#${section}`;
+    renderScreen(textElement("h2", title), link);
+  }
+  status.textContent = `${title} loaded on the CRT.`;
+}
+
+function animateDisk(button, onFinish) {
+  const from = button.getBoundingClientRect();
+  const to = slot.getBoundingClientRect();
+  const copy = textElement("div", button.textContent);
+  copy.className = "disk flight";
+  copy.dataset.section = button.dataset.section;
+  copy.setAttribute("aria-hidden", "true");
+  Object.assign(copy.style, {
+    top: `${from.top}px`, left: `${from.left}px`, width: `${from.width}px`, height: `${from.height}px`
+  });
+  document.body.append(copy);
+  const dx = (to.left + (to.width - from.width) / 2 - from.left) * CONFIG.travelScale;
+  const dy = (to.top + (to.height - from.height) / 2 - from.top) * CONFIG.travelScale;
+  const flight = copy.animate([
+    { transform: "none", opacity: 1 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.3, .12)`, opacity: 0 }
+  ], { duration: CONFIG.insertionMs, easing: "ease-in-out" });
+  flight.oncancel = () => copy.remove();
+  flight.onfinish = () => {
+    copy.remove();
+    if (animation !== flight) return;
+    animation = null;
+    onFinish();
+  };
+  return flight;
+}
+
+function insert(button) {
+  if (button === activeDisk) return;
+  cancelLoading();
+  setDisk(button);
+  renderScreen();
+  drive.dataset.state = "loading";
+  status.textContent = `Loading ${button.textContent}.`;
+  const section = button.dataset.section;
+  playCue("insert");
+  if (reducedMotion.matches || typeof button.animate !== "function") {
+    finishLoading(section);
+    return;
+  }
+  animation = animateDisk(button, () => {
+    playCue("spin");
+    renderScreen(textElement("p", CONFIG.disks[section].boot));
+    bootTimer = setTimeout(() => finishLoading(section), CONFIG.bootMs);
+  });
+}
+
+for (const button of disks) {
+  button.disabled = false;
+  button.draggable = true;
+  button.addEventListener("click", () => insert(button));
+  button.addEventListener("dragstart", event => {
+    draggedDisk = button;
+    event.dataTransfer.setData("text/plain", button.dataset.section);
+    event.dataTransfer.effectAllowed = "move";
+  });
+  button.addEventListener("dragend", () => { draggedDisk = null; });
+}
+drive.addEventListener("dragover", event => {
+  if (draggedDisk) event.preventDefault();
+});
+drive.addEventListener("drop", event => {
+  if (!draggedDisk) return;
+  event.preventDefault();
+  insert(draggedDisk);
+  draggedDisk = null;
+});
+eject.addEventListener("click", () => {
+  cancelLoading();
+  renderScreen();
+  activeDisk.focus();
+  setDisk(null);
+  drive.dataset.state = "empty";
+  status.textContent = "Disk ejected.";
+  playCue("eject");
+});
+reducedMotion.addEventListener("change", event => {
+  if (event.matches && drive.dataset.state === "loading") {
+    cancelLoading();
+    finishLoading(activeDisk.dataset.section);
+  }
+});
+if (typeof window.Howl === "function") {
+  sound.hidden = false;
+  sound.addEventListener("click", () => {
+    if (sound.getAttribute("aria-pressed") === "true") {
+      disableSound();
+    } else {
+      sound.setAttribute("aria-pressed", "true");
+      playCue("insert");
+    }
+  });
+}
