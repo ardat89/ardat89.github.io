@@ -6,7 +6,7 @@ const CONFIG = {
   travelScale: 1,
   volume: 0.24,
   rate: 1,
-  ambient: { src: "./audio/ambient-background.mp3", volume: 0.12 },
+  ambient: { src: "./audio/ambient-background-loop.flac", volume: 0.12 },
   readLoop: { src: "./audio/floppy-read.mp3", volume: 0.20 },
   disks: {
     about: { title: "About", boot: "Reading profile…" },
@@ -97,10 +97,10 @@ function launchProject(card, title, fullSize) {
   back.focus();
 }
 
-function createSound(src, { loop = false, volume, rate = 1, onError }) {
+function createSound(src, { loop = false, volume, rate = 1, html5 = true, onError }) {
   if (location.protocol !== "file:" && typeof window.Howl === "function") {
     return new window.Howl({
-      src: [src], loop, volume, rate, html5: true,
+      src: [src], loop, volume, rate, html5,
       onloaderror: onError, onplayerror: onError
     });
   }
@@ -167,7 +167,7 @@ function toggleAmbient() {
   }
 
   ambient ??= createSound(CONFIG.ambient.src, {
-    loop: true, volume: CONFIG.ambient.volume, onError: stopAmbient
+    loop: true, volume: CONFIG.ambient.volume, html5: false, onError: stopAmbient
   });
   ambientButton.setAttribute("aria-pressed", "true");
   ambientId = ambient.play();
