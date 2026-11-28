@@ -63,6 +63,6 @@ Next I tried a more modern CD player. You’d pick the CD for the page you wante
 
 ### Portfolio wireframe
 
-![Wireframe of the desktop and four project cards](./process/portfolio-wireframe.svg)
+![Wireframe of the CRT desk and four direct-access project cards](./process/portfolio-wireframe.svg)
 
-One projects disk opens the library. Each card also provides direct access to its project.
+The card layout began with a separate insert button for each project. In the finished desk, one projects disk opens the whole library. Each card keeps its full-size link so visitors can open a project directly.
