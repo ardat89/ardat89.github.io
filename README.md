@@ -41,8 +41,28 @@ The home page (`index.html`) contains the interactive desk. Projects, About, Con
 - Course framework and lab experiments by Mert Seven, PhD. [Interactive Media Applications Lab](https://mertseven.com/ima/lab/index.html) · [Interaction Atlas](https://mertseven.com/ima/map.html) · [Course Bibliography](https://mertseven.com/ima/lab/bibliography.html)
 - Drive audio uses the supplied recordings *Disk Insert*, *Disk Eject*, and *Reading Floppy Disc 1 SOUND Effect*. Playback uses [Howler.js](https://howlerjs.com/).
 - Typography uses Space Grotesk and Caveat via Google Fonts.
-- I used ChatGPT to help implement and revise the portfolio. When an AI-assisted change scaled the embedded apps to fit the CRT, part of the maze became unreachable. I asked to revert that change and kept scrolling and the full-size link.
+- I used Google's Gemini to help me utilize my final idea and how tell me how I could make it all work, then I used ChatGPT to compile everything I've prepared into working code and a working website. ChatGPT also helped me organize everything within Github.
 
 ## Contact
 
 [24040004027@stu.yasar.edu.tr](mailto:24040004027@stu.yasar.edu.tr) · [GitHub profile](https://github.com/ardat89)
+
+## Process
+
+### First idea · Jukebox
+
+![Jukebox sketch with a record, a “Now playing” display and track selectors](./process/jukebox-sketch.jpg)
+
+My first idea was a jukebox. Each page would be a vinyl record, and choosing a track would open that part of the site. I liked picking a record, but the jukebox felt older than the look I wanted, and I couldn’t find a good place to show the page.
+
+### Second idea · CD player
+
+![Four labeled CDs above a front-loading CD player](./process/cd-player-sketch.jpg)
+
+Next I tried a more modern CD player. You’d pick the CD for the page you wanted to open. I still had the same question: where would the page appear? Putting a TV on top made it feel movie-themed. A desktop computer let me keep the idea of choosing a disk and gave the page a natural place to appear on the monitor.
+
+### Portfolio wireframe
+
+![Wireframe of the desktop and four project cards](./process/portfolio-wireframe.svg)
+
+One projects disk opens the library. Each card also provides direct access to its project.
