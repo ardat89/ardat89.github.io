@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Pond · Reciprocity (NMED 3203)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="sr-announcer" class="sr-only" aria-live="polite"></div>
+
+  <header class="top-bar">
+    <div class="brand-block">
+      <a class="back-link" href="../projects.html">← Arda's Room</a>
+      <div>
+        <h1>SIGNAL POND</h1>
+        <p class="subtitle">Premise 02 · Reciprocity — Design the dialogue, not the message</p>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" role="tablist" aria-label="View modes">
+      <button id="tab-play" class="tab-btn active" role="tab" aria-selected="true" type="button">PLAY</button>
+      <button id="tab-code" class="tab-btn" role="tab" aria-selected="false" type="button">CODE</button>
+      <button id="tab-diagram" class="tab-btn" role="tab" aria-selected="false" type="button">DIAGRAM</button>
+    </nav>
+
+    <div class="top-actions">
+      <button id="sound-btn" class="pill-btn" type="button" aria-pressed="true">SOUND: ON</button>
+      <button id="reset-btn" class="pill-btn" type="button">↻ CALM POND</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- PLAY VIEW -->
+    <section id="panel-play" class="panel" role="tabpanel" aria-labelledby="tab-play">
+      <div class="hud-strip" aria-label="Live creature state counts">
+        <div class="pill-stat curious"><span>CURIOUS</span><strong id="cnt-curious">0</strong></div>
+        <div class="pill-stat bored"><span>BORED</span><strong id="cnt-bored">0</strong></div>
+        <div class="pill-stat startled"><span>STARTLED</span><strong id="cnt-startled">0</strong></div>
+        <div class="pill-stat angry"><span>ANGRY</span><strong id="cnt-angry">0</strong></div>
+        <div class="dialogue-status" id="dialogue-line">Move gently over the pond — the spirits listen to your pace.</div>
+      </div>
+
+      <div class="pond-wrap">
+        <canvas id="pond" aria-label="Interactive bioluminescent pond of listening creatures"></canvas>
+      </div>
+    </section>
+
+    <!-- CODE VIEW -->
+    <section id="panel-code" class="panel hidden" role="tabpanel" aria-labelledby="tab-code">
+      <div class="panel-head">
+        <h2>LIVE RECIPROCITY RULES &amp; THRESHOLDS</h2>
+        <p>Every creature runs the state transition rule in <code>updateMood(creature, now)</code> inside <code>script.js</code>. Tune patience, shock radius, and calm-repair time live.</p>
+      </div>
+
+      <div class="controls-grid">
+        <div class="ctrl-card">
+          <label for="ctrl-patience">DESIGN.PATIENCE_MS <strong id="val-patience">3000 ms</strong></label>
+          <input id="ctrl-patience" type="range" min="800" max="8000" step="200" value="3000">
+          <p class="ctrl-note">// Stillness longer than this turns CURIOUS creatures BORED.</p>
+        </div>
+
+        <div class="ctrl-card">
+          <label for="ctrl-radius">DESIGN.SHOCK_RADIUS <strong id="val-radius">190 px</strong></label>
+          <input id="ctrl-radius" type="range" min="80" max="340" step="10" value="190">
+          <p class="ctrl-note">// Click splash reach that startles or angers nearby spirits.</p>
+        </div>
+
+        <div class="ctrl-card">
+          <label for="ctrl-calm">DESIGN.CALM_REPAIR_MS <strong id="val-calm">2600 ms</strong></label>
+          <input id="ctrl-calm" type="range" min="1000" max="6000" step="200" value="2600">
+          <p class="ctrl-note">// Gentle distance needed to calm ANGRY spirits back to CURIOUS.</p>
+        </div>
+
+        <div class="ctrl-card">
+          <label for="ctrl-speed">DESIGN.FOLLOW_SPEED <strong id="val-speed">0.12</strong></label>
+          <input id="ctrl-speed" type="range" min="0.03" max="0.30" step="0.01" value="0.12">
+          <p class="ctrl-note">// How eagerly spirits turn and swim toward your ripple.</p>
+        </div>
+      </div>
+
+      <pre id="code-preview" class="code-box"></pre>
+    </section>
+
+    <!-- DIAGRAM VIEW -->
+    <section id="panel-diagram" class="panel hidden" role="tabpanel" aria-labelledby="tab-diagram">
+      <div class="panel-head">
+        <h2>RECIPROCITY STATE &amp; TURN-TAKING DIAGRAM</h2>
+        <p>Premise 02 (Reciprocity): <em>"Every action expects a response."</em> Instead of a one-way trigger, the pond remembers your tone — gentleness builds curiosity, stillness breeds boredom, a click startles, and rapid double-taps provoke an <strong>ANGRY</strong> state that requires a deliberate calm turn to repair.</p>
+      </div>
+
+      <div class="state-grid">
+        <article class="state-card s-curious">
+          <span class="state-badge">STATE 1 · CURIOUS</span>
+          <h3>Gentle Presence</h3>
+          <p><strong>Entry rule:</strong> Pointer moves smoothly inside the pond.</p>
+          <p><strong>Visible behaviour:</strong> Soft cyan-gold glow, eyes track your lantern, gentle orbital approach &amp; soft bell chime.</p>
+          <p><strong>Possible next turns:</strong> Stay still → <code>BORED</code>; single click → <code>STARTLED</code>.</p>
+        </article>
+
+        <article class="state-card s-bored">
+          <span class="state-badge">STATE 2 · BORED</span>
+          <h3>Unanswered Stillness</h3>
+          <p><strong>Entry rule:</strong> Pointer stays still for &gt; <code>DESIGN.PATIENCE_MS</code>.</p>
+          <p><strong>Visible behaviour:</strong> Dims to sleepy indigo, drifts backward, eyes droop, emits <em>"still there?"</em>.</p>
+          <p><strong>Possible next turns:</strong> Move gently → <code>CURIOUS</code>; click → <code>STARTLED</code>.</p>
+        </article>
+
+        <article class="state-card s-startled">
+          <span class="state-badge">STATE 3 · STARTLED</span>
+          <h3>Sudden Shock</h3>
+          <p><strong>Entry rule:</strong> Single click / tap within <code>DESIGN.SHOCK_RADIUS</code>.</p>
+          <p><strong>Visible behaviour:</strong> Coral flash, dashes outward and intentionally <em>looks away</em> for ~1.4 s with a sharp water-drop pop.</p>
+          <p><strong>Possible next turns:</strong> Click again fast → <code>ANGRY</code>; wait gently → <code>CURIOUS</code>.</p>
+        </article>
+
+        <article class="state-card s-angry">
+          <span class="state-badge">NEW STATE · ANGRY</span>
+          <h3>Provoked &amp; Repairable</h3>
+          <p><strong>Entry rule:</strong> Rapid double-click / double-tap (≤ 500 ms) or clicking an already startled spirit.</p>
+          <p><strong>Visible behaviour:</strong> Swells jagged crimson halo, shakes aggressively facing you, flashes <code>grr!</code>, plays low resonant buzz.</p>
+          <p><strong>Possible next turn (Repair):</strong> Keep distance &amp; stay calm for <code>DESIGN.CALM_REPAIR_MS</code> → cools back into <code>CURIOUS</code>.</p>
+        </article>
+      </div>
+
+      <div class="turn-strip" aria-label="Turn-taking transition summary">
+        <code>AWAY</code> → move → <code>CURIOUS</code> ↔ still &gt; patience → <code>BORED</code>
+        &nbsp;|&nbsp;
+        click → <code>STARTLED</code> → rapid 2nd click → <strong><code>ANGRY</code></strong> → calm &amp; step back → <code>CURIOUS</code>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="irso" aria-label="Live dialogue state">
+      <div class="irso-box"><span>YOUR TURN</span><strong id="irso-in">hover / tap water</strong></div>
+      <div class="irso-box active"><span>RULE</span><strong id="irso-rule">updateMood(spirit)</strong></div>
+      <div class="irso-box"><span>POND MOOD</span><strong id="irso-state">waiting…</strong></div>
+      <div class="irso-box"><span>RESPONSE</span><strong id="irso-out">gaze · halo · chime</strong></div>
+    </div>
+    <p class="hint">Move gently = curious · Hold still = bored · Click = startle · <strong>Double-click = angry</strong> · Step back to calm</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

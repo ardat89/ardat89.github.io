@@ -1,0 +1,58 @@
+{
+  "id": "char.robot",
+  "version": 1,
+  "kind": "character",
+  "name": "Box Bot",
+  "role": "islander · built from an old radio",
+  "place": "ada",
+  "tags": [
+    "ahali",
+    "tuhaf"
+  ],
+  "parts": {
+    "body": {
+      "shape": "block",
+      "paint": {
+        "pattern": "buttons",
+        "colors": [
+          "cool",
+          "ink",
+          "hot"
+        ]
+      }
+    },
+    "neck": {
+      "height": 0.06,
+      "paint": {
+        "color": "ink"
+      }
+    },
+    "head": {
+      "shape": "box",
+      "paint": {
+        "color": "paper"
+      }
+    },
+    "face": {
+      "eyes": "wide",
+      "brows": false,
+      "mouth": "line"
+    },
+    "arms": {
+      "type": "pegs",
+      "pose": "front",
+      "paint": {
+        "color": "ink"
+      }
+    },
+    "hat": {
+      "type": "antenna",
+      "paint": {
+        "color": "hot"
+      }
+    }
+  },
+  "motion": {
+    "personality": "jittery"
+  }
+}

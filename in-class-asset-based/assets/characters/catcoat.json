@@ -1,0 +1,55 @@
+{
+  "id": "char.catcoat",
+  "version": 1,
+  "kind": "character",
+  "name": "Cat Coat",
+  "role": "islander · carries a cat on the coat",
+  "place": "ada",
+  "tags": [
+    "ahali",
+    "girard"
+  ],
+  "parts": {
+    "body": {
+      "shape": "hourglass",
+      "paint": {
+        "pattern": "catpatch",
+        "colors": [
+          "paper",
+          "ink",
+          "warm"
+        ]
+      }
+    },
+    "neck": {
+      "height": 0.1,
+      "paint": {
+        "color": "ink"
+      }
+    },
+    "head": {
+      "shape": "drop",
+      "paint": {
+        "pattern": "stripe",
+        "colors": [
+          "paper",
+          "ink"
+        ],
+        "repeat": [
+          1,
+          4
+        ]
+      }
+    },
+    "face": {
+      "eyes": "dot",
+      "mask": "paper",
+      "brows": false,
+      "mouth": false
+    }
+  },
+  "motion": {
+    "personality": "calm"
+  },
+  "scale": 1.1
+}

@@ -3,21 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Floppy Desk · Arda's Archive</title>
+  <title>Arda's Room · 90s–00s Interactive Archive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="./portfolio.css">
+  <script>
+    // Hide the 2D desk while the 3D desk loads (app.js removes this if 3D is unavailable).
+    try { if (document.createElement("canvas").getContext("webgl2") && !location.search.includes("2d")) document.documentElement.classList.add("js-3d"); } catch {}
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
   <script defer src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
-  <script defer src="./app.js"></script>
+  <script type="module" src="./app.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="shell site-header">
-    <a class="brand" href="./index.html">▣ FLOPPY DESK</a>
+    <a class="brand" href="./index.html">Arda's Room</a>
     <nav aria-label="Main navigation">
       <div class="sound-controls" role="group" aria-label="Sound controls">
-        <button class="terminal-button" id="sound" type="button" aria-pressed="true" hidden>Drive sound <span class="sound-state" aria-hidden="true"></span></button>
+        <button class="terminal-button" id="sound" type="button" aria-pressed="true" hidden>Room sound <span class="sound-state" aria-hidden="true"></span></button>
       </div>
       <a href="./index.html" aria-current="page">Home</a>
       <a href="./projects.html">Projects</a>
@@ -28,8 +40,14 @@
   </header>
   <main class="shell" id="main">
     <section class="hero" id="home" aria-labelledby="title">
-      <h1 id="title">Arda's Archive</h1>
-      <p>Choose a floppy disk to explore my work. The drive clicks and the CRT boots up, giving each choice the feel of loading a real disk.</p>
+      <div class="hero-copy">
+        <span class="era-tag">LATE 90S · EARLY 00S</span>
+        <h1 id="title">Arda's Room</h1>
+        <p>Walk around the bedroom, flip lamps and blinds, spin up the boombox or TV, and sit at the swivel chair to load floppies on the PC.</p>
+      </div>
+      <div class="stage3d" id="stage3d">
+        <p class="stage-loading" aria-hidden="true">LOADING BEDROOM<span>_</span></p>
+      </div>
       <div class="desk">
         <div class="computer">
           <div class="monitor">
@@ -72,11 +90,59 @@
       <!-- Keep these CRT cards in sync with the standalone Projects page. -->
       <div class="gallery">
         <article class="project" data-project>
+          <img width="480" height="240" src="./project-previews/in-class-agency.png" alt="">
+          <div class="project-copy">
+            <h3>Agency · Shelter Walk</h3>
+            <p>NMED 3203 · Rain Room study comparing Paced sensors, Wide Umbrella, Storm Magnet, and Spectator rules.</p>
+            <a href="./in-class-agency/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
+          </div>
+        </article>
+        <article class="project" data-project>
+          <img width="480" height="240" src="./project-previews/agency-crowd-flow.png" alt="">
+          <div class="project-copy">
+            <h3>Crowd Flow</h3>
+            <p>Agency study · Kinetic plaza of 84 walkers comparing Attractor, Gatekeeper walls, Echo, and Ghost modes.</p>
+            <a href="./agency-crowd-flow/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
+          </div>
+        </article>
+        <article class="project" data-project>
+          <img width="480" height="240" src="./project-previews/in-class-reciprocity.png" alt="">
+          <div class="project-copy">
+            <h3>Reciprocity · Signal Pond</h3>
+            <p>NMED 3203 · Bioluminescent pond of 16 listening spirits with Angry escalation and calm trust repair.</p>
+            <a href="./in-class-reciprocity/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
+          </div>
+        </article>
+        <article class="project" data-project>
+          <img width="480" height="240" src="./project-previews/in-class-asset-based.png" alt="">
+          <div class="project-copy">
+            <h3>Asset Based · Midnight Bandstand Cove</h3>
+            <p>NMED 3203 · Original 3D musical cove built with Interaction Island assets &amp; live palette switcher.</p>
+            <a href="./in-class-asset-based/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
+          </div>
+        </article>
+        <article class="project" data-project>
+          <img width="480" height="240" src="./project-previews/bolt.png" alt="">
+          <div class="project-copy">
+            <h3>Bolt (Plasma Globe)</h3>
+            <p>Interactive 3D plasma globe — touch the glass to gather lightning, switch gases, and adjust storm intensity.</p>
+            <a href="./bolt/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
+          </div>
+        </article>
+        <article class="project" data-project>
           <img width="480" height="240" src="./project-previews/chrono-labyrinth.png" alt="">
           <div class="project-copy">
-            <h3>Chrono Labyrinth</h3>
-            <p>Assignment 1 · Explore a maze where time shapes how you move.</p>
+            <h3>Temporality · Chrono Labyrinth</h3>
+            <p>NMED 3203 · Explore a maze where time and echo trails shape how you move.</p>
             <a href="./chrono-labyrinth/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
+          </div>
+        </article>
+        <article class="project" data-project>
+          <img width="480" height="240" src="./project-previews/music-sequencer.png" alt="">
+          <div class="project-copy">
+            <h3>Feedback · Music Sequencer</h3>
+            <p>NMED 3203 · Build a melody on a 16-step grid and compare playhead feedback modes.</p>
+            <a href="./music-sequencer/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
           </div>
         </article>
         <article class="project" data-project>
@@ -93,14 +159,6 @@
             <h3>Music Recommender</h3>
             <p>Get music suggestions based on your activity and mood.</p>
             <a href="./music-recommender/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
-          </div>
-        </article>
-        <article class="project" data-project>
-          <img width="480" height="240" src="./project-previews/music-sequencer.png" alt="">
-          <div class="project-copy">
-            <h3>Music Sequencer</h3>
-            <p>Build a melody on a 16-step grid and compare playhead feedback modes.</p>
-            <a href="./music-sequencer/index.html" target="_blank" rel="noopener">Open full size (new tab)</a>
           </div>
         </article>
       </div>

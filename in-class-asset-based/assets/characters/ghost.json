@@ -1,0 +1,41 @@
+{
+  "id": "char.ghost",
+  "version": 1,
+  "kind": "character",
+  "name": "Ghost",
+  "role": "04 · you, three seconds ago",
+  "place": "04",
+  "parts": {
+    "body": {
+      "shape": "ghost",
+      "paint": {
+        "pattern": "ghost",
+        "colors": [
+          "paper",
+          "ink"
+        ]
+      }
+    },
+    "head": {
+      "shape": "ball",
+      "paint": {
+        "color": "paper"
+      }
+    },
+    "face": {
+      "eyes": "dot",
+      "brows": false,
+      "mouth": "o"
+    },
+    "arms": {
+      "type": "none"
+    }
+  },
+  "motion": {
+    "personality": "floaty"
+  },
+  "tags": [
+    "mekân",
+    "ruh"
+  ]
+}
