@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shelter Walk · Agency Study (Rain Room)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-block">
+      <a class="back-link" href="../projects.html">← Arda's Room</a>
+      <div>
+        <h1>SHELTER WALK</h1>
+        <p class="subtitle">Premise 01 · Agency — Rain Room study (Random International, 2012)</p>
+      </div>
+    </div>
+    <nav class="mode-tabs" role="tablist">
+      <button id="tab-play" class="tab-btn active" role="tab" aria-selected="true" type="button">PLAY</button>
+      <button id="tab-code" class="tab-btn" role="tab" aria-selected="false" type="button">CODE</button>
+      <button id="tab-diagram" class="tab-btn" role="tab" aria-selected="false" type="button">DIAGRAM</button>
+    </nav>
+    <div class="top-actions">
+      <button id="sound-btn" class="pill-btn" type="button" aria-pressed="true">RAIN: ON</button>
+      <button id="reset-btn" class="pill-btn" type="button">↻ DRY OFF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="panel-play" class="panel" role="tabpanel">
+      <div class="mode-bar" role="group" aria-label="Agency mapping rule">
+        <span class="mode-label">AGENCY (<kbd>Space</kbd>):</span>
+        <button class="mode-pill active" data-mode="PACED" type="button">Paced (True Rain Room)</button>
+        <button class="mode-pill" data-mode="GENEROUS" type="button">Wide Umbrella</button>
+        <button class="mode-pill" data-mode="MAGNET" type="button">Storm Magnet</button>
+        <button class="mode-pill" data-mode="SPECTATOR" type="button">Spectator (Zero)</button>
+        <div class="meters">
+          <div class="meter"><span>PACE</span><strong id="m-pace">CALM</strong></div>
+          <div class="meter"><span>WETNESS</span><strong id="m-wet">0%</strong></div>
+        </div>
+      </div>
+
+      <div class="stage-frame">
+        <canvas id="stage" aria-label="Interactive Rain Room shelter canvas"></canvas>
+        <div class="stage-caption" id="stage-caption">
+          <strong>Paced (Rain Room):</strong> Move calmly across the downpour — overhead sensors pause the rain above you. Rush too fast and the sensors lag behind!
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-code" class="panel hidden" role="tabpanel">
+      <div class="panel-head">
+        <h2>LIVE SENSOR RULES &amp; RAIN PARAMETERS</h2>
+        <p>Every agency difference lives in <code>shouldPauseDrop(drop)</code> inside <code>script.js</code>. Tune sensor speed, dry corridor width, and pace limit live.</p>
+      </div>
+      <div class="controls-grid">
+        <div class="ctrl-card">
+          <label for="ctrl-mode">DESIGN.AGENCY_MODE</label>
+          <select id="ctrl-mode">
+            <option value="PACED">PACED — Dry corridor only when moving calmly</option>
+            <option value="GENEROUS">GENEROUS — Effortless wide shelter at any speed</option>
+            <option value="MAGNET">MAGNET — Inverted: rain ONLY falls where you stand</option>
+            <option value="SPECTATOR">SPECTATOR — Zero agency; the storm ignores you</option>
+          </select>
+        </div>
+        <div class="ctrl-card">
+          <label for="ctrl-radius">DESIGN.SHELTER_RADIUS <strong id="val-radius">92 px</strong></label>
+          <input id="ctrl-radius" type="range" min="40" max="180" step="4" value="92">
+        </div>
+        <div class="ctrl-card">
+          <label for="ctrl-lag">DESIGN.SENSOR_LAG <strong id="val-lag">0.10</strong></label>
+          <input id="ctrl-lag" type="range" min="0.02" max="0.35" step="0.01" value="0.10">
+        </div>
+        <div class="ctrl-card">
+          <label for="ctrl-limit">DESIGN.CALM_SPEED_LIMIT <strong id="val-limit">320 px/s</strong></label>
+          <input id="ctrl-limit" type="range" min="120" max="700" step="20" value="320">
+        </div>
+      </div>
+      <pre id="code-preview" class="code-box"></pre>
+    </section>
+
+    <section id="panel-diagram" class="panel hidden" role="tabpanel">
+      <div class="panel-head">
+        <h2>INPUT → RULE → RESPONSE DIAGRAM</h2>
+        <p>Directly answering the IMA Lab Agency prompt: <em>"In Rain Room, what exactly can you change — and what can you not?"</em> You can never stop the storm; agency emerges only when your pace aligns with the sensor's speed (Wardrip-Fruin et al., 2009).</p>
+      </div>
+      <div class="diagram-flow">
+        <div class="diag-col">
+          <span class="diag-tag">1 · INPUT</span>
+          <h3>Walking Position &amp; Pace</h3>
+          <ul>
+            <li>Pointer / finger X position moves the walker silhouette</li>
+            <li>Horizontal velocity (<code>px/s</code>) measures calm vs. rushed movement</li>
+            <li><code>Space</code> switches the active sensor rule</li>
+          </ul>
+        </div>
+        <div class="diag-arrow">→</div>
+        <div class="diag-col highlight">
+          <span class="diag-tag">2 · RULE — shouldPauseDrop(x)</span>
+          <h3>4 Participation Rules</h3>
+          <ul>
+            <li><strong>PACED:</strong> Sensor tracks slowly; dry zone shrinks if speed &gt; limit</li>
+            <li><strong>GENEROUS:</strong> Instant wide dry zone at any speed</li>
+            <li><strong>MAGNET:</strong> Inverted — rain spawns <em>only</em> above your position</li>
+            <li><strong>SPECTATOR:</strong> Returns <code>false</code> — no influence at all</li>
+          </ul>
+        </div>
+        <div class="diag-arrow">→</div>
+        <div class="diag-col">
+          <span class="diag-tag">3 · RESPONSE</span>
+          <h3>Rain Curtain, Light &amp; Wetness</h3>
+          <ul>
+            <li>Ceiling nozzle beams switch on/off above the corridor</li>
+            <li>420 raindrops splash on puddles or vanish in the dry column</li>
+            <li>Walker wetness meter rises when rain hits your shoulders</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="irso">
+      <div class="irso-box"><span>INPUT</span><strong id="irso-in">walk across floor</strong></div>
+      <div class="irso-box active"><span>RULE</span><strong id="irso-rule">sensor lags if rushed</strong></div>
+      <div class="irso-box"><span>YOU CHANGE</span><strong id="irso-you">local dry corridor</strong></div>
+      <div class="irso-box"><span>CANNOT CHANGE</span><strong id="irso-cant">the storm itself</strong></div>
+    </div>
+    <p class="hint">Walk slowly with mouse/touch (or <kbd>← →</kbd>) · Rush to outrun sensors · <kbd>Space</kbd> switches rule</p>
+  </footer>
+  <script src="./script.js"></script>
+</body>
+</html>

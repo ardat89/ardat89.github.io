@@ -1,3 +1,7 @@
+// Floppy Desk controller.
+// Owns the drive state, CRT content and sounds. Two views can drive it:
+//   • the 3D desk (desk3d.js, three.js), loaded when WebGL is available
+//   • the original 2D CSS desk, used as a fallback
 "use strict";
 
 const CONFIG = {
@@ -15,6 +19,7 @@ const CONFIG = {
   cues: { insert: "./audio/disk-insert.mp3", eject: "./audio/disk-eject.mp3" }
 };
 
+const root = document.documentElement;
 const screen = document.querySelector("#screen");
 const status = document.querySelector("#status");
 const drive = document.querySelector("#drive");
@@ -32,6 +37,9 @@ let activeDisk = null;
 let draggedDisk = null;
 let animation = null;
 let bootTimer;
+let loadToken = 0;
+/** @type {null | {insertDisk(section:string):Promise<void>, ejectDisk(section:string):void, setDriveState(state:string):void}} */
+let view = null;
 
 function textElement(tag, text) {
   const element = document.createElement(tag);
@@ -51,6 +59,12 @@ function renderScreen(...children) {
   screen.classList.remove("playing");
   screen.replaceChildren(...children);
   screen.scrollTop = 0;
+}
+
+function setDriveState(state) {
+  drive.dataset.state = state;
+  screen.dataset.state = state;
+  view?.setDriveState(state);
 }
 
 function showLibrary(previousCard) {
@@ -77,7 +91,7 @@ function showLibrary(previousCard) {
   }
 
   renderScreen(textElement("h2", "Project library"), list);
-  if (previousCard) focusTarget.focus();
+  if (previousCard) focusTarget.focus({ preventScroll: true });
 }
 
 function launchProject(card, title, fullSize) {
@@ -91,7 +105,7 @@ function launchProject(card, title, fullSize) {
   frame.src = fullSize.href;
   renderScreen(bar, frame);
   screen.classList.add("playing");
-  back.focus();
+  back.focus({ preventScroll: true });
 }
 
 function createSound(src, { loop = false, volume, rate = 1, html5 = true, onError }) {
@@ -147,8 +161,8 @@ function disableSound() {
   sound.setAttribute("aria-pressed", "false");
   stopSounds();
   syncReadLoop();
+  view?.setSoundEnabled?.(false);
 }
-
 
 function playCue(name) {
   if (sound.getAttribute("aria-pressed") !== "true") return;
@@ -166,15 +180,18 @@ function setDisk(button) {
   for (const disk of disks) {
     disk.setAttribute("aria-pressed", String(disk === button));
     disk.disabled = Boolean(button);
-    disk.draggable = !button;
+    disk.draggable = !button && !view;
   }
   eject.disabled = !button;
   diskHelp.textContent = button
     ? `${button.textContent} is in the drive. Eject it to change disks.`
-    : "Click or Drag a disk to load it.";
+    : view
+      ? "Drag a floppy into the drive, or click one to load it."
+      : "Click or Drag a disk to load it.";
 }
 
 function cancelLoading() {
+  loadToken++;
   clearTimeout(bootTimer);
   animation?.cancel();
   animation = null;
@@ -182,7 +199,7 @@ function cancelLoading() {
 
 function finishLoading(section) {
   const { title } = CONFIG.disks[section];
-  drive.dataset.state = "ready";
+  setDriveState("ready");
   if (section === "projects") {
     showLibrary();
   } else {
@@ -225,27 +242,56 @@ function insert(button) {
   setDisk(button);
   eject.focus({ preventScroll: true });
   renderScreen();
-  drive.dataset.state = "loading";
+  setDriveState("loading");
   status.textContent = `Loading ${button.textContent}.`;
   const section = button.dataset.section;
+  const token = ++loadToken;
   playCue("insert");
   syncReadLoop();
+
+  const boot = () => {
+    if (token !== loadToken) return;
+    if (reducedMotion.matches) {
+      finishLoading(section);
+      return;
+    }
+    renderScreen(textElement("p", CONFIG.disks[section].boot));
+    bootTimer = setTimeout(() => finishLoading(section), CONFIG.bootMs);
+  };
+
+  if (view) {
+    view.insertDisk(section).then(boot);
+    return;
+  }
   if (reducedMotion.matches || typeof button.animate !== "function") {
     finishLoading(section);
     return;
   }
-  animation = animateDisk(button, () => {
-    renderScreen(textElement("p", CONFIG.disks[section].boot));
-    bootTimer = setTimeout(() => finishLoading(section), CONFIG.bootMs);
-  });
+  animation = animateDisk(button, boot);
 }
+
+function ejectDisk() {
+  if (!activeDisk) return;
+  cancelLoading();
+  renderScreen();
+  const returnedDisk = activeDisk;
+  setDisk(null);
+  if (!view) returnedDisk.focus({ preventScroll: true });
+  syncReadLoop();
+  setDriveState("empty");
+  view?.ejectDisk(returnedDisk.dataset.section);
+  status.textContent = "Disk ejected.";
+  playCue("eject");
+}
+
+/* ---------- 2D view wiring (also used for keyboard/HUD buttons in 3D) ---------- */
 
 for (const button of disks) {
   button.disabled = false;
   button.draggable = true;
   button.addEventListener("click", () => insert(button));
   button.addEventListener("dragstart", event => {
-    if (activeDisk) {
+    if (activeDisk || view) {
       event.preventDefault();
       return;
     }
@@ -264,19 +310,9 @@ drive.addEventListener("drop", event => {
   insert(draggedDisk);
   draggedDisk = null;
 });
-eject.addEventListener("click", () => {
-  cancelLoading();
-  renderScreen();
-  const returnedDisk = activeDisk;
-  setDisk(null);
-  returnedDisk.focus({ preventScroll: true });
-  syncReadLoop();
-  drive.dataset.state = "empty";
-  status.textContent = "Disk ejected.";
-  playCue("eject");
-});
+eject.addEventListener("click", ejectDisk);
 reducedMotion.addEventListener("change", event => {
-  if (event.matches && drive.dataset.state === "loading") {
+  if (event.matches && drive.dataset.state === "loading" && !view) {
     cancelLoading();
     finishLoading(activeDisk.dataset.section);
   }
@@ -289,6 +325,55 @@ if (typeof window.Howl === "function" || typeof Audio === "function") {
     } else {
       sound.setAttribute("aria-pressed", "true");
       syncReadLoop();
+      view?.setSoundEnabled?.(true);
     }
   });
 }
+setDriveState("empty");
+
+/* ---------- 3D view ---------- */
+
+function webglAvailable() {
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(canvas.getContext("webgl2"));
+  } catch {
+    return false;
+  }
+}
+
+async function start3D() {
+  const stage = document.querySelector("#stage3d");
+  if (!stage || !webglAvailable() || new URLSearchParams(location.search).has("2d")) {
+    root.classList.remove("js-3d");
+    return;
+  }
+  try {
+    const { createBedroom3D } = await import("./bedroom3d.js");
+    view = await createBedroom3D({
+      stage,
+      screen,
+      reducedMotion,
+      onInsert(section) {
+        const button = disks.find(disk => disk.dataset.section === section);
+        if (button) insert(button);
+      },
+      onEject: ejectDisk,
+      isBusy: () => Boolean(activeDisk)
+    });
+    root.classList.add("has-3d");
+    // Move the eject button next to the disk chips so keyboard users keep it.
+    document.querySelector(".tray").append(eject);
+    setDisk(activeDisk);
+    view.setDriveState(drive.dataset.state);
+    view.setSoundEnabled?.(sound.getAttribute("aria-pressed") === "true");
+  } catch (error) {
+    console.warn("3D bedroom unavailable, using the 2D desk.", error);
+    view = null;
+    root.classList.remove("has-3d");
+  } finally {
+    root.classList.remove("js-3d");
+  }
+}
+
+start3D();

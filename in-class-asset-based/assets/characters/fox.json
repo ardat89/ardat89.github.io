@@ -1,0 +1,60 @@
+{
+  "id": "char.fox",
+  "version": 1,
+  "kind": "character",
+  "name": "Fox",
+  "role": "islander · talks with its tail",
+  "place": "ada",
+  "tags": [
+    "ahali",
+    "hayvan"
+  ],
+  "parts": {
+    "body": {
+      "shape": "hourglass",
+      "paint": {
+        "pattern": "stripe",
+        "colors": [
+          "warm",
+          "paper"
+        ]
+      }
+    },
+    "neck": {
+      "height": 0.06,
+      "paint": {
+        "color": "paper"
+      }
+    },
+    "head": {
+      "shape": "drop",
+      "paint": {
+        "color": "warm"
+      }
+    },
+    "ears": {
+      "shape": "cat",
+      "paint": {
+        "color": "warm"
+      }
+    },
+    "face": {
+      "eyes": "ring",
+      "mask": "paper",
+      "brows": false,
+      "nose": true,
+      "mouth": false
+    },
+    "extras": [
+      {
+        "type": "tail",
+        "paint": {
+          "color": "warm"
+        }
+      }
+    ]
+  },
+  "motion": {
+    "personality": "jittery"
+  }
+}

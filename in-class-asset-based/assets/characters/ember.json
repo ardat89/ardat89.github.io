@@ -1,0 +1,59 @@
+{
+  "id": "char.ember",
+  "version": 1,
+  "kind": "character",
+  "name": "Ember",
+  "role": "islander · little red rascal",
+  "place": "ada",
+  "tags": [
+    "ahali",
+    "girard",
+    "yaratık"
+  ],
+  "parts": {
+    "body": {
+      "shape": "hourglass",
+      "paint": {
+        "pattern": "buttons",
+        "colors": [
+          "hot",
+          "ink",
+          "ink"
+        ]
+      }
+    },
+    "neck": {
+      "height": 0.06,
+      "paint": {
+        "color": "hot"
+      }
+    },
+    "head": {
+      "shape": "cat",
+      "paint": {
+        "color": "hot"
+      }
+    },
+    "ears": {
+      "shape": "cat",
+      "paint": {
+        "color": "ink"
+      }
+    },
+    "face": {
+      "eyes": "ring",
+      "mouth": "smile"
+    },
+    "extras": [
+      {
+        "type": "tail",
+        "paint": {
+          "color": "hot"
+        }
+      }
+    ]
+  },
+  "motion": {
+    "personality": "jittery"
+  }
+}

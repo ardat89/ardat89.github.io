@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crowd Flow · Agency Study (Kinetic Plaza)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-block">
+      <a class="back-link" href="../projects.html">← Arda's Room</a>
+      <div>
+        <h1>CROWD FLOW</h1>
+        <p class="subtitle">Premise 01 · Agency — Direct attraction, architectural barriers, echo, and ghost presence</p>
+      </div>
+    </div>
+    <nav class="mode-tabs" role="tablist">
+      <button id="tab-play" class="tab-btn active" role="tab" aria-selected="true" type="button">PLAY</button>
+      <button id="tab-code" class="tab-btn" role="tab" aria-selected="false" type="button">CODE</button>
+      <button id="tab-diagram" class="tab-btn" role="tab" aria-selected="false" type="button">DIAGRAM</button>
+    </nav>
+    <div class="top-actions">
+      <button id="reset-btn" class="pill-btn" type="button">↻ CLEAR WALLS</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="panel-play" class="panel" role="tabpanel">
+      <div class="mode-bar" role="group" aria-label="Crowd agency rule">
+        <span class="mode-label">AGENCY (<kbd>Space</kbd>):</span>
+        <button class="mode-pill active" data-mode="ATTRACTOR" type="button">Attractor (Gather / Part)</button>
+        <button class="mode-pill" data-mode="GATEKEEPER" type="button">Gatekeeper (Draw Walls)</button>
+        <button class="mode-pill" data-mode="ECHO" type="button">Echo (Delayed Mirror)</button>
+        <button class="mode-pill" data-mode="GHOST" type="button">Ghost (Zero Agency)</button>
+        <div class="meters">
+          <div class="meter"><span>WALLS</span><strong id="m-walls">0</strong></div>
+          <div class="meter"><span>ALIGNMENT</span><strong id="m-align">0%</strong></div>
+        </div>
+      </div>
+
+      <div class="stage-frame">
+        <canvas id="stage" aria-label="Minimalist kinetic plaza of 84 autonomous walkers"></canvas>
+        <div class="stage-caption" id="stage-caption">
+          <strong>Attractor:</strong> Move through the plaza to gather walkers around you; hold click to part the crowd outward.
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-code" class="panel hidden" role="tabpanel">
+      <div class="panel-head">
+        <h2>LIVE STEERING RULES &amp; PLAZA PARAMETERS</h2>
+        <p>Every agency shift happens in <code>steerByRule(agent)</code> inside <code>script.js</code>. Adjust influence radius, walker speed, and echo delay live.</p>
+      </div>
+      <div class="controls-grid">
+        <div class="ctrl-card">
+          <label for="ctrl-mode">DESIGN.AGENCY_MODE</label>
+          <select id="ctrl-mode">
+            <option value="ATTRACTOR">ATTRACTOR — Pull toward pointer, hold click to repel</option>
+            <option value="GATEKEEPER">GATEKEEPER — Drag to build walls that steer the crowd</option>
+            <option value="ECHO">ECHO — Crowd mirrors your heading after a delay</option>
+            <option value="GHOST">GHOST — You walk unseen; zero effect on the crowd</option>
+          </select>
+        </div>
+        <div class="ctrl-card">
+          <label for="ctrl-radius">DESIGN.INFLUENCE_RADIUS <strong id="val-radius">180 px</strong></label>
+          <input id="ctrl-radius" type="range" min="70" max="320" step="10" value="180">
+        </div>
+        <div class="ctrl-card">
+          <label for="ctrl-speed">DESIGN.WALKER_SPEED <strong id="val-speed">1.6×</strong></label>
+          <input id="ctrl-speed" type="range" min="0.6" max="3.0" step="0.1" value="1.6">
+        </div>
+        <div class="ctrl-card">
+          <label for="ctrl-delay">DESIGN.ECHO_DELAY <strong id="val-delay">0.45 s</strong></label>
+          <input id="ctrl-delay" type="range" min="0.05" max="1.2" step="0.05" value="0.45">
+        </div>
+      </div>
+      <pre id="code-preview" class="code-box"></pre>
+    </section>
+
+    <section id="panel-diagram" class="panel hidden" role="tabpanel">
+      <div class="panel-head">
+        <h2>INPUT → RULE → RESPONSE DIAGRAM</h2>
+        <p>Compares <strong>direct social pull</strong> (Attractor), <strong>environmental/spatial agency</strong> (Gatekeeper walls), <strong>temporal echo</strong>, and <strong>total absence of agency</strong> (Ghost) across the exact same 84 autonomous walkers.</p>
+      </div>
+      <div class="diagram-flow">
+        <div class="diag-col">
+          <span class="diag-tag">1 · INPUT</span>
+          <h3>Cursor, Hold &amp; Drag</h3>
+          <ul>
+            <li>Pointer position &amp; heading vector across the plaza</li>
+            <li>Hold click to repel (Attractor) or drag to draw walls (Gatekeeper)</li>
+            <li><kbd>Space</kbd> switches the active rule</li>
+          </ul>
+        </div>
+        <div class="diag-arrow">→</div>
+        <div class="diag-col highlight">
+          <span class="diag-tag">2 · RULE — steerByRule(agent)</span>
+          <h3>4 Crowd Relationships</h3>
+          <ul>
+            <li><strong>ATTRACTOR:</strong> force pulls/pushes walkers within radius</li>
+            <li><strong>GATEKEEPER:</strong> walkers bounce &amp; flow around drawn barriers</li>
+            <li><strong>ECHO:</strong> walkers align to your buffered heading vector</li>
+            <li><strong>GHOST:</strong> returns zero force — walkers pass right through you</li>
+          </ul>
+        </div>
+        <div class="diag-arrow">→</div>
+        <div class="diag-col">
+          <span class="diag-tag">3 · RESPONSE</span>
+          <h3>Plaza Flow &amp; Trails</h3>
+          <ul>
+            <li>84 walkers turn, accelerate &amp; leave delicate directional trails</li>
+            <li>Alignment gauge measures how unified the crowd becomes</li>
+            <li>Placed walls reshape persistent corridors across the floor</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="irso">
+      <div class="irso-box"><span>INPUT</span><strong id="irso-in">move / drag plaza</strong></div>
+      <div class="irso-box active"><span>RULE</span><strong id="irso-rule">gather / repel in radius</strong></div>
+      <div class="irso-box"><span>YOU CONTROL</span><strong id="irso-you">local crowd pull</strong></div>
+      <div class="irso-box"><span>AUTONOMOUS</span><strong id="irso-auto">84 flocking walkers</strong></div>
+    </div>
+    <p class="hint">Move/hold on plaza · In Gatekeeper mode drag to build walls · <kbd>Space</kbd> switches rule</p>
+  </footer>
+  <script src="./script.js"></script>
+</body>
+</html>

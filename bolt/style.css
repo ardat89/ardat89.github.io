@@ -1,0 +1,165 @@
+:root {
+  color-scheme: dark;
+  --bg: #040509;
+  --fg: #ede7d9;
+  --muted: #9aa3b2;
+  --panel: rgba(8, 11, 18, 0.72);
+  --border: rgba(160, 180, 220, 0.18);
+  --accent: #a9f8ba;
+  --display: "Space Grotesk", "Trebuchet MS", sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--display); }
+
+.stage {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+.stage.touching { cursor: crosshair; }
+.stage.orbiting { cursor: grabbing; }
+.stage canvas { display: block; width: 100%; height: 100%; }
+
+.top-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(0.75rem, 2.5vw, 1.4rem) clamp(0.85rem, 3vw, 1.8rem);
+  pointer-events: none;
+}
+.top-bar > * { pointer-events: auto; }
+
+.title-block { display: grid; gap: 0.15rem; }
+.back-link {
+  color: var(--accent);
+  font: 700 0.75rem var(--mono);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.back-link:hover { opacity: 1; text-decoration: underline; }
+h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3.2vw, 2.1rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-shadow: 0 2px 16px #000;
+}
+.subtitle {
+  margin: 0;
+  font: 500 0.76rem var(--mono);
+  color: var(--muted);
+}
+
+.pill-btn, .gas-btn {
+  font: 600 0.76rem var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.12s;
+}
+.pill-btn:hover, .gas-btn:hover { border-color: rgba(200, 220, 255, 0.45); }
+.pill-btn:active, .gas-btn:active { transform: scale(0.97); }
+.pill-btn .state { color: var(--accent); }
+.pill-btn[aria-pressed="false"] .state { color: var(--muted); }
+
+.controls {
+  position: fixed;
+  left: clamp(0.75rem, 2.5vw, 1.6rem);
+  bottom: clamp(0.75rem, 2.5vw, 1.5rem);
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  max-width: calc(100vw - 1.5rem);
+}
+
+.control-group { display: grid; gap: 0.35rem; }
+.label {
+  font: 600 0.7rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.label output { color: var(--fg); }
+
+.gas-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.gas-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.68rem;
+  font-size: 0.73rem;
+}
+.gas-btn[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.swatch {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  box-shadow: 0 0 8px var(--c2);
+}
+
+.slider-group { min-width: 8.5rem; }
+input[type="range"] {
+  width: 100%;
+  accent-color: #a4b4ff;
+  cursor: pointer;
+}
+
+.hint {
+  position: fixed;
+  right: clamp(0.85rem, 3vw, 1.8rem);
+  bottom: clamp(0.85rem, 2.5vw, 1.5rem);
+  z-index: 4;
+  margin: 0;
+  font: 500 0.74rem var(--mono);
+  color: var(--muted);
+  text-align: right;
+  text-shadow: 0 1px 10px #000;
+  pointer-events: none;
+}
+
+/* Compact layout when embedded inside the CRT iframe */
+body.embedded .back-link,
+body.embedded .subtitle,
+body.embedded .hint { display: none; }
+body.embedded .top-bar { padding: 0.55rem 0.75rem; }
+body.embedded h1 { font-size: 1.15rem; }
+body.embedded .controls { left: 0.55rem; bottom: 0.55rem; padding: 0.45rem 0.65rem; gap: 0.5rem 0.75rem; }
+
+/* Clean thumbnail capture mode (?preview=1) */
+body.preview .top-bar,
+body.preview .controls,
+body.preview .hint { display: none; }
+
+@media (max-width: 720px) {
+  .hint { display: none; }
+  .subtitle { display: none; }
+}

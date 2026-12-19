@@ -1,0 +1,44 @@
+{
+  "id": "char.moon",
+  "version": 1,
+  "kind": "character",
+  "name": "Old Moon",
+  "role": "islander · only seen at night",
+  "place": "ada",
+  "tags": [
+    "ahali",
+    "gök"
+  ],
+  "parts": {
+    "body": {
+      "shape": "cone",
+      "paint": {
+        "pattern": "stars",
+        "colors": [
+          "ink",
+          "warm"
+        ]
+      }
+    },
+    "neck": {
+      "height": 0.05,
+      "paint": {
+        "color": "ink"
+      }
+    },
+    "head": {
+      "shape": "disk",
+      "paint": {
+        "color": "warm"
+      }
+    },
+    "face": {
+      "eyes": "sleepy",
+      "mouth": "smile",
+      "cheeks": true
+    }
+  },
+  "motion": {
+    "personality": "floaty"
+  }
+}

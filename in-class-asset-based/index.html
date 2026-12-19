@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midnight Bandstand Cove · Asset Based (NMED 3203)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="stage" class="stage" aria-label="Interactive 3D musical island built with Interaction Island assets"></div>
+
+  <header class="top-bar">
+    <div class="title-card">
+      <a class="back-link" href="../projects.html">← Arda's Room</a>
+      <span class="premise-pill">ASSET BASED · PREMISE: AGENCY</span>
+      <h1>Midnight Bandstand Cove</h1>
+      <p class="decision">Every click invites or dismisses an island resident onto the bandstand, turning a quiet cove into an ensemble you compose.</p>
+    </div>
+
+    <div class="top-controls">
+      <div class="palette-bar" role="group" aria-label="Island color palette">
+        <button class="pal-btn active" data-pal="midnight" type="button">Midnight</button>
+        <button class="pal-btn" data-pal="sunset" type="button">Sunset</button>
+        <button class="pal-btn" data-pal="retro" type="button">90s Cream</button>
+        <button class="pal-btn" data-pal="montour" type="button">Lab Classic</button>
+      </div>
+      <div class="action-row">
+        <button id="invite-all" class="pill-btn" type="button">Invite All</button>
+        <button id="clear-stage" class="pill-btn" type="button">Clear Stage</button>
+        <button id="sound-btn" class="pill-btn" type="button" aria-pressed="true">Sound: ON</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="cast-dock" aria-label="Island residents cast">
+    <div class="dock-head">
+      <strong>CAST ON STAGE: <span id="on-stage-count">2</span> / 8</strong>
+      <span class="dock-hint">Click a 3D resident or portrait · Drag to orbit · Scroll to zoom</span>
+    </div>
+    <div id="cast-grid" class="cast-grid"></div>
+  </aside>
+
+  <footer class="credit-bar">
+    <span>Assets &amp; recipes: <strong>Interactive Media Applications lab., Mert Seven, PhD</strong> · <a href="./licenses/three-MIT.txt" target="_blank" rel="noopener">three.js (MIT)</a></span>
+    <span id="beat-indicator" class="beat-dot" aria-hidden="true">● 108 BPM</span>
+  </footer>
+
+  <script src="./engine.js"></script>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

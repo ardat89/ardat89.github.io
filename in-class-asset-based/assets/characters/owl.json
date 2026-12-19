@@ -1,0 +1,52 @@
+{
+  "id": "char.owl",
+  "version": 1,
+  "kind": "character",
+  "name": "Owl",
+  "role": "02 · the forest folk (45 of them, varied by pattern and size)",
+  "place": "02",
+  "parts": {
+    "body": {
+      "shape": "pear",
+      "paint": {
+        "pattern": "feathers",
+        "colors": [
+          "wood",
+          "paper"
+        ]
+      }
+    },
+    "head": {
+      "shape": "owl",
+      "paint": {
+        "color": "wood"
+      }
+    },
+    "face": {
+      "eyes": "wide",
+      "brows": false,
+      "mouth": "beak",
+      "gap": 0.07
+    },
+    "ears": {
+      "shape": "tufts",
+      "paint": {
+        "color": "wood"
+      }
+    },
+    "arms": {
+      "type": "wings",
+      "paint": {
+        "color": "wood"
+      }
+    }
+  },
+  "motion": {
+    "personality": "calm"
+  },
+  "notes": "Baş gövdeden önce döner (overlapping action) — 02 oyununda.",
+  "tags": [
+    "mekân",
+    "hayvan"
+  ]
+}

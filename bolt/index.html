@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bolt · Plasma Globe · Arda's Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./bolt.js"></script>
+</head>
+<body>
+  <div id="stage" class="stage" aria-label="Interactive 3D plasma globe"></div>
+
+  <header class="top-bar">
+    <div class="title-block">
+      <a class="back-link" href="../index.html">← Arda's Room</a>
+      <h1>Bolt</h1>
+      <p class="subtitle">Plasma globe · inspired by Codevember Day 21</p>
+    </div>
+    <button id="sound-btn" class="pill-btn" type="button" aria-pressed="true">Sound <span class="state">ON</span></button>
+  </header>
+
+  <aside class="controls" aria-label="Globe controls">
+    <div class="control-group" role="group" aria-label="Gas fill">
+      <span class="label">Gas</span>
+      <div class="gas-pills">
+        <button type="button" class="gas-btn" data-gas="classic" aria-pressed="true">
+          <span class="swatch" style="--c1:#7488ff;--c2:#ff38b4"></span>Classic
+        </button>
+        <button type="button" class="gas-btn" data-gas="neon" aria-pressed="false">
+          <span class="swatch" style="--c1:#ff6a2a;--c2:#ff2a1a"></span>Neon
+        </button>
+        <button type="button" class="gas-btn" data-gas="argon" aria-pressed="false">
+          <span class="swatch" style="--c1:#8a5cff;--c2:#c87cff"></span>Argon
+        </button>
+        <button type="button" class="gas-btn" data-gas="xenon" aria-pressed="false">
+          <span class="swatch" style="--c1:#3d7bff;--c2:#63d0ff"></span>Xenon
+        </button>
+      </div>
+    </div>
+    <label class="control-group slider-group">
+      <span class="label">Storm <output id="storm-val">55%</output></span>
+      <input id="storm" type="range" min="0.15" max="1" step="0.01" value="0.55">
+    </label>
+  </aside>
+
+  <p class="hint" id="hint">Touch &amp; drag the glass to gather lightning · drag outside to orbit</p>
+</body>
+</html>

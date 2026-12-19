@@ -1,0 +1,246 @@
+{
+  "id": "place.orchestra",
+  "version": 1,
+  "kind": "place",
+  "place": "01",
+  "name": "Bandstand",
+  "premise": "Agency",
+  "promise": "Participation can be designed.",
+  "game": "Key Orchestra",
+  "footprint": 2.3,
+  "height": 3.6,
+  "parts": [
+    {
+      "type": "cyl",
+      "r": 2,
+      "h": 0.3,
+      "seg": 8,
+      "at": [
+        0,
+        0.15,
+        0
+      ],
+      "rot": [
+        0,
+        0.39269908169872414,
+        0
+      ],
+      "paint": {
+        "pattern": "planks",
+        "colors": [
+          "wood",
+          "ink"
+        ],
+        "repeat": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "size": [
+        2.6,
+        0.02,
+        1
+      ],
+      "at": [
+        0,
+        0.31,
+        0.25
+      ],
+      "paint": {
+        "pattern": "keys",
+        "colors": [
+          "paper",
+          "ink"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "size": [
+        1,
+        0.15,
+        0.35
+      ],
+      "at": [
+        0,
+        0.075,
+        2.05
+      ],
+      "paint": {
+        "color": "wood"
+      }
+    },
+    {
+      "type": "ring",
+      "count": 8,
+      "radius": 1.82,
+      "start": 0.39269908169872414,
+      "part": {
+        "type": "cyl",
+        "r": 0.07,
+        "h": 1.8,
+        "at": [
+          0,
+          1.2,
+          0
+        ],
+        "paint": {
+          "pattern": "stripe",
+          "colors": [
+            "paper",
+            "hot"
+          ],
+          "repeat": [
+            1,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "type": "torus",
+      "r": 2.05,
+      "tube": 0.05,
+      "at": [
+        0,
+        2.1,
+        0
+      ],
+      "rot": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "paint": {
+        "color": "ink"
+      }
+    },
+    {
+      "type": "cone",
+      "r": 2.3,
+      "h": 1.1,
+      "seg": 8,
+      "at": [
+        0,
+        2.65,
+        0
+      ],
+      "rot": [
+        0,
+        0.39269908169872414,
+        0
+      ],
+      "paint": {
+        "pattern": "bars",
+        "colors": [
+          "paper",
+          "hot"
+        ],
+        "repeat": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "type": "cyl",
+      "r": 0.02,
+      "h": 0.5,
+      "at": [
+        0,
+        3.4,
+        0
+      ],
+      "paint": {
+        "color": "ink"
+      }
+    },
+    {
+      "type": "box",
+      "size": [
+        0.32,
+        0.18,
+        0.02
+      ],
+      "at": [
+        0.17,
+        3.55,
+        0
+      ],
+      "paint": {
+        "color": "warm"
+      },
+      "anim": {
+        "swing": 0.25,
+        "speed": 3
+      }
+    },
+    {
+      "type": "char",
+      "id": "char.conductor",
+      "at": [
+        0,
+        0.3,
+        0.95
+      ],
+      "rot": [
+        0,
+        3.141592653589793,
+        0
+      ]
+    },
+    {
+      "type": "char",
+      "id": "char.band.bells",
+      "at": [
+        -1.05,
+        0.3,
+        -0.45
+      ],
+      "rot": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": 0.9
+    },
+    {
+      "type": "char",
+      "id": "char.band.brass",
+      "at": [
+        -0.38,
+        0.3,
+        -0.8
+      ],
+      "scale": 0.9
+    },
+    {
+      "type": "char",
+      "id": "char.band.strings",
+      "at": [
+        0.38,
+        0.3,
+        -0.8
+      ],
+      "scale": 0.9
+    },
+    {
+      "type": "char",
+      "id": "char.band.drums",
+      "at": [
+        1.05,
+        0.3,
+        -0.45
+      ],
+      "rot": [
+        0,
+        -0.3,
+        0
+      ],
+      "scale": 0.9
+    }
+  ]
+}

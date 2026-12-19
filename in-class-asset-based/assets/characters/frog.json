@@ -1,0 +1,47 @@
+{
+  "id": "char.frog",
+  "version": 1,
+  "kind": "character",
+  "name": "Frog",
+  "role": "islander · on the stones by the shore",
+  "place": "ada",
+  "tags": [
+    "ahali",
+    "hayvan"
+  ],
+  "parts": {
+    "body": {
+      "shape": "pear",
+      "paint": {
+        "pattern": "dots",
+        "colors": [
+          "green",
+          "paper"
+        ]
+      }
+    },
+    "head": {
+      "shape": "owl",
+      "paint": {
+        "color": "green"
+      }
+    },
+    "face": {
+      "eyes": "wide",
+      "brows": false,
+      "mouth": "smile",
+      "gap": 0.09,
+      "y": 0.04
+    },
+    "arms": {
+      "type": "pegs",
+      "paint": {
+        "color": "green"
+      }
+    }
+  },
+  "motion": {
+    "personality": "jittery"
+  },
+  "scale": 0.85
+}
