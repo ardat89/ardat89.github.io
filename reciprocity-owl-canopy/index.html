@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owl Canopy · Reciprocity Installation</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="Twilight forest canopy filled with 22 pairs of watching nocturnal eyes"></canvas>
+
+  <header class="hud-top">
+    <div class="brand">
+      <a class="back" href="../projects.html">← Arda's Room</a>
+      <span class="pill">RECIPROCITY</span>
+      <h1>Owl Canopy</h1>
+    </div>
+    <div class="status-cluster">
+      <span class="state-chip" id="state-chip" data-state="watching">WATCHING</span>
+      <button id="toggle-panel" type="button" aria-expanded="true">State Rules</button>
+    </div>
+  </header>
+
+  <aside class="rules-panel" id="rules-panel">
+    <p class="subtitle">Move gently through the dark pines · <strong>Hold click / touch</strong> to offer a slow blink · Whip fast or poke eyes to provoke a glare</p>
+    <div class="cards">
+      <article class="rule-card active" data-card="watching">
+        <h2>1. Watching</h2>
+        <p><b>Entry:</b> Calm presence moving through the midnight clearing.</p>
+        <p><b>Behaviour:</b> 22 pairs of golden owl eyes track your gaze smoothly through the layered pine boughs.</p>
+        <p><b>Next turn:</b> Hold still or hold click/touch to send a gentle slow blink.</p>
+      </article>
+      <article class="rule-card" data-card="slowblink">
+        <h2>2. Slow Blink Greeting</h2>
+        <p><b>Entry:</b> Holding click/touch (~0.6s) or pausing completely still near a watcher.</p>
+        <p><b>Behaviour:</b> Nearby pairs return a languid, trusting slow blink, warming to soft amber-teal and leaning out from the shadows.</p>
+        <p><b>Next turn:</b> Trade two calm blinks to wake the entire forest chorus.</p>
+      </article>
+      <article class="rule-card is-new" data-card="glare">
+        <h2>3. Glare / Staredown <span>NEW STATE</span></h2>
+        <p><b>Entry:</b> Sweeping aggressively across branches OR poking directly onto a pair of eyes.</p>
+        <p><b>Behaviour:</b> Brows furrow into sharp V-angles, pupils narrow to vertical slits, amber irises flare burnt-orange, and outer pairs shut tight.</p>
+        <p><b>Next turn:</b> Stop moving and hold click/touch (slow blink) for 2s—the forest softens and reopens pair by pair.</p>
+      </article>
+      <article class="rule-card" data-card="chorus">
+        <h2>4. Canopy Wave</h2>
+        <p><b>Entry:</b> Two returned slow-blink greetings without startling the canopy.</p>
+        <p><b>Behaviour:</b> All 22 pairs stay wide, warm, and send a slow golden blink-wave rippling across the forest.</p>
+        <p><b>Next turn:</b> Drift peacefully among the watchers or test their boundary.</p>
+      </article>
+    </div>
+    <p class="live-note" id="live-note">22 pairs watch from the boughs. Hold click/touch to send them a slow blink.</p>
+  </aside>
+
+  <script src="./script.js"></script>
+</body>
+</html>

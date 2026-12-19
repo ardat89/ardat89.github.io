@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moth Lantern · Reciprocity Installation</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="Midnight glasshouse with luminous moths responding to your lantern"></canvas>
+
+  <header class="hud-top">
+    <div class="brand">
+      <a class="back" href="../projects.html">← Arda's Room</a>
+      <span class="pill">RECIPROCITY</span>
+      <h1>Moth Lantern</h1>
+    </div>
+    <div class="status-cluster">
+      <span class="state-chip" id="state-chip" data-state="orbiting">ORBITING</span>
+      <button id="toggle-panel" type="button" aria-expanded="true">State Rules</button>
+    </div>
+  </header>
+
+  <aside class="rules-panel" id="rules-panel">
+    <p class="subtitle">Move to carry the lantern · <strong>Hold click / touch</strong> to dim your wick · <strong>Double-click</strong> or whip fast to startle</p>
+    <div class="cards">
+      <article class="rule-card active" data-card="orbiting">
+        <h2>1. Orbiting</h2>
+        <p><b>Entry:</b> Calm lantern movement across the dark.</p>
+        <p><b>Behaviour:</b> 38 luna &amp; atlas moths spiral smoothly around the glass, shedding golden pollen.</p>
+        <p><b>Next turn:</b> Hold click/touch to dim your flame and see what they give back.</p>
+      </article>
+      <article class="rule-card is-new" data-card="scatter">
+        <h2>2. Scatter / Panic <span>NEW STATE</span></h2>
+        <p><b>Entry:</b> Whipping the lantern rapidly or triggering a harsh flash (double-click).</p>
+        <p><b>Behaviour:</b> Swarm bursts outward in erratic panic, shedding dust clouds to the dark edges.</p>
+        <p><b>Next turn:</b> Dim the lantern or hold completely still—hesitant scout moths test your calm and call the swarm back.</p>
+      </article>
+      <article class="rule-card" data-card="eclipse">
+        <h2>3. Eclipse Luminescence</h2>
+        <p><b>Entry:</b> Hold click/touch to dim your lantern while staying calm.</p>
+        <p><b>Behaviour:</b> As your light fades, the moths ignite their own cyan-amber wing eyespots and become the light source for you.</p>
+        <p><b>Next turn:</b> Release slowly to glide together or drift softly across the dark.</p>
+      </article>
+    </div>
+    <p class="live-note" id="live-note">Move gently to draw the swarm in—or hold click/touch to dim your lantern.</p>
+  </aside>
+
+  <script src="./script.js"></script>
+</body>
+</html>
